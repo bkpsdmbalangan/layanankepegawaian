@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layanan Kepegawaian</title>
+  <link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRqQIAABXRUJQVlA4WAoAAAAwAAAALwAALwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIzAEAAA2QK9u2aVt9XNu2b/TMyMjfd/plxuWzbdv2HsFZZ9991lMaERMAlPc2FhGjXz38Ru745i5FkTzedTXQ2/frVxTFNQ9uBoqLTJylfAsAisL8vzqPIjG5wgCKwCCEkQ2ggiGwJSzAGFQYkWtCYBGhAGQshI0KFpSRsVACigEBBkQiopUBZCsWZJCJWYBsxRMWkctWXBnbRZGBUWwic2Uig5VVxrJBMSFjlF3i0HeVhmSZQn75GXqatBcpB1k4u1/PCD97119OWJjsv91rCL29PdCUJ9fK6s2dytDXE2XLpBQ4n1I5OfZTIT+4sKI5n1JYVhpeHa0k7+fZkhUVCgEKWCatvx5PSPlwx8KlFcoXFiEL8LcTZ5WGsycXLixWwKAcEBgEOLl4qprUn2YvbxotVg7gEKCAk7u7G5jj+4kTa5fWIJBJL/DHUwfKmfOPidOja+ol0Byw301crSHDT6dn21f1FYu5+tf9yWdlZPr91paXS9e3lKE0/vHq4IlGMn938kjJgnmdRcrj5OXFU9/LKOCPRxM3alaN1xcLcPLx+tTrWlHYj/dmZuuWrWyv4uuL48felBLhzwdnzv0YHC65c9MVRPrt+dnLT91STrZWUDgg4gQAAHAWAJ0BKjAAMAA+URyNRCOhoRcd/Mw4BQS2AE6ZYMarvZDOc+cwf5npU7bHzAeeV0gH9A/oHpGewp6AH6gemT7Gv7Yel9czfoz9WfC76X9leQGzU/BcKfukw57wTXPdIPRDtsuO1oAfyj+jf7j03/97ys/T3/f9w39W/+L13f169nP9dFziEK6nyzE3bmsFW0uXha/+EmFMWf6o44T0Ysi60RUOyTIBikxSVqDOCjlK2HvjbQCnP+r1sBwAAP7/VjUIXn1Ja7/Lzfqmla5ZuLG7+yphC8IcXfJ2xrgX6LxOq7Hbimql8mC6ipPKNd+Xqb6n9Dvogw2Wht/VYEcSF4IJLavTqUq7Hbk9UsZDTidtl/f+Gv6MIBmbqeAtrX/5GgQSt8E+/+Jyn/TdGt5SDLYIMu+ir4HxlGVs2Hw9iH76hz3feUZ/4jrRRXAMnZpTAVr44jBEYBWs+PE34i7tpw5ix08LFEUjVGRPWdNR9mIt+KfviwjpFyGuZnFNp/2Et0tkC8f/eS0yxcdQ7Pp0ogmLRLkR5gv4kEHGuiJmbBDJTaD3WbPpInuFytUr0EpaSNvOAWH2IMpxTcY5D4QFREzl2j4NHf289KXNT/+u+58zn8l+QbqJF0JnQNc9P+i/ZZAO6xqs3q5YLmH1T7F/revEzWl3Gtr/VBzdERWM9bjSI0avf7uTinvB5gCf2ntv7HwbcvnhRC0i2zcSLiiDNQ9qQsC23+G0VYP0Pm+6toBYAIwUIo9QMqAfHhcA+VSHqnndl1PF/4lMXCymz5Fzwhr18zJ7kma8P4MXAJrQdWFw0/yKEibb9daCZ9dm4FEPuiNgPSC/7G4tt2EWk/6HLI8ZKeIrQXgLSEfB2/fyFZeF+5s3e+i2pc4h8RZWKIVPdmL/qXfR5mSIMwKpKvEPYpvc8dfoB8R3UReYhyQRRiMtxXPfzxyPq6umqFa0dyn98A5Ud6U1PJJZGa8tgNCKUbPQzZoxSQJjFAsXdTbLcdJzIpoXwSyPFiUR8P2v41FLHep7LHuqNL70ZqE9t/xrcDehE29+hqnvX56O2vzLB8mA8c1XBluG1ZVLshLu3kN3ay98ASud8Qk4T7YlqJe8k2OC88RJoWy++Pn4fllatu86Fp4Rs1roxD5i8DyjN2ozV/wAkjur8MX++/PY8T+x/vUGje4FOglAXfBW3m6CqJibBA/KxeRiIxKt7cDuC01WFKrG2Z7dT8rRXQCmQmBSat+Z/Ih4/Rej3/kRZov+q1tW2lvn8xDkZ+RXqcYM3y9ZWyWw9+avO5g+wGhmXTSzJKoTIWCkys3u7jpRd6Qaj5n3zYUsQxAvufG1HCbW5jTmz/cuIexYf9D5sJ//KnUzU+e9VyzCMN8v9LcnEfyQXd6ASTlPUDIxPcssV0AqlZR//FUq9Kuvpp3qtMgYfdN1iB+lDrTxTbaOTlHWn5lic/PE9mwjKNaqw0ri+qb2QoAzYhXcoJnEXy5tij28EtHEqr97/fiM9FIRaTu/fc41FZzXmMMBX8tZUgIAcQBCzOUH6RBr3SPOeY5KNR0JnoJOIeh36jbiQV3SHkOYn88OgMwhuLn/rmQ0KmfPu1P4CCej79VbrcKdiCy0L/6LqZ6f5oCNXUPWn1zOsPdM/iuag0NTSRMA6fkaostq8RNMrNdgAAAA" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Export Excel (SheetJS) & PDF (jsPDF + AutoTable) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .bg-navy-grad {
+      background: linear-gradient(135deg, #0B1D3A 0%, #132F5B 55%, #1B3F78 100%);
+    }
+    .gold-strip {
+      background: linear-gradient(90deg, #B8860B 0%, #F3D06B 50%, #C59B27 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen">
+
+  <!-- LOADING OVERLAY -->
+  <div id="global-loader" class="fixed inset-0 bg-white/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center hidden">
+    <div class="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+    <p class="mt-3 text-sm font-medium text-slate-600">Memuat data...</p>
+  </div>
+
+  <!-- ================= HALAMAN LOGIN ================= -->
+  <section id="auth-section" class="min-h-screen flex items-center justify-center p-4 bg-slate-100">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+      <!-- Header Kartu Login Navy + Lis Emas -->
+      <div class="bg-navy-grad px-6 py-7 text-center text-white">
+        <div class="w-16 h-16 bg-white/10 border border-amber-300/40 rounded-2xl flex items-center justify-center mx-auto mb-3 p-1.5 shadow-md backdrop-blur-sm">
+          <img class="brand-logo w-full h-full object-contain drop-shadow" alt="Logo Kabupaten Balangan" />
+        </div>
+        <h1 class="text-xl font-bold tracking-tight">Layanan Kepegawaian</h1>
+        <p class="text-xs text-slate-300 mt-1">Satu Akun untuk Beragam Layanan Kepegawaian</p>
+      </div>
+      <div class="h-1 gold-strip"></div>
+
+      <div class="p-6 sm:p-8">
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">NIP / Username</label>
+            <input type="text" id="login-nip" required placeholder="Masukkan NIP atau Username"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#132F5B] focus:border-[#132F5B] outline-none text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Password</label>
+            <div class="relative">
+              <input type="password" id="login-password" required placeholder="Masukkan Password"
+                class="w-full px-4 py-2.5 pr-11 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#132F5B] focus:border-[#132F5B] outline-none text-sm" />
+              <button type="button" data-toggle-pw="login-password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-[#132F5B] hover:bg-[#0B1D3A] text-white font-semibold py-2.5 rounded-xl transition shadow-sm">
+            Masuk
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+          <p class="text-sm text-slate-600">Belum punya akun?
+            <button type="button" id="btn-open-register" class="text-[#132F5B] font-bold hover:underline">
+              Daftar Sekarang
+            </button>
+          </p>
+          <p class="text-xs text-slate-400 mt-2">Lupa password? Hubungi Admin BKPSDM untuk reset.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODAL PENDAFTARAN ================= -->
+  <div id="register-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-navy-grad text-white px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+        <h2 class="text-base sm:text-lg font-bold text-white">Pendaftaran Akun Pengusul</h2>
+        <button type="button" id="btn-close-register" class="text-white/70 hover:text-white p-1 transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="h-[3px] gold-strip shrink-0"></div>
+      <div class="p-6 overflow-y-auto">
+
+      <!-- Langkah 1: Cek NIP -->
+      <div class="space-y-3">
+        <label class="block text-xs font-semibold text-slate-600 uppercase">Masukkan NIP (18 Digit)</label>
+        <div class="flex gap-2">
+          <input type="text" id="reg-nip" maxlength="18" placeholder="19xxxxxxxxxxxxxx"
+            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm" />
+          <button type="button" id="btn-cek-nip"
+            class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium px-4 rounded-xl transition">
+            Cek NIP
+          </button>
+        </div>
+      </div>
+
+      <!-- Hasil Cek NIP -->
+      <div id="reg-info-box" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-1">
+        <p><span class="text-slate-500">Nama:</span> <strong id="reg-nama">-</strong></p>
+        <p><span class="text-slate-500">Status:</span> <span id="reg-status" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">-</span></p>
+      </div>
+
+      <!-- Langkah 2: Buat Password (Muncul jika valid & PNS/PPPK) -->
+      <form id="register-form" class="hidden mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Buat Password Baru</label>
+          <div class="relative">
+            <input type="password" id="reg-password" required placeholder="Min. 8 karakter (huruf & angka)"
+              class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm" />
+            <button type="button" data-toggle-pw="reg-password"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">Wajib minimal 8 karakter, gabungan huruf dan angka.</p>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl transition">
+          Buat Akun
+        </button>
+      </form>
+    </div>
+  </div>
+  </div>
+
+  <!-- ================= APLIKASI UTAMA ================= -->
+  <div id="app-section" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <!-- Top Navbar: Navy + Lis Emas -->
+    <header class="bg-navy-grad text-white sticky top-0 z-30 shadow-md">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <!-- Kiri: Logo + Judul & Sub-judul Peran -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 bg-white/10 border border-amber-300/40 rounded-xl flex items-center justify-center p-1 shrink-0">
+            <img class="brand-logo w-full h-full object-contain" alt="Logo Kabupaten Balangan" />
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-bold text-white leading-tight tracking-tight truncate">Layanan Kepegawaian</h1>
+            <p id="nav-user-role" class="text-[11px] text-amber-300 font-semibold tracking-wide truncate">-</p>
+          </div>
+        </div>
+
+        <!-- Kanan: Menu Dinamis per Peran + Tombol Keluar Bulat -->
+        <div class="flex items-center gap-1 sm:gap-3 shrink-0">
+          <!-- Menu Pengusul -->
+          <div id="nav-group-pengusul" class="hidden flex items-center gap-1 sm:gap-2">
+            <button type="button" id="btn-nav-beranda" class="nav-item text-xs sm:text-sm font-medium text-slate-200 hover:text-amber-300 transition px-2.5 py-1.5 rounded-lg">Beranda</button>
+            <button type="button" id="btn-nav-profil" class="nav-item text-xs sm:text-sm font-medium text-slate-200 hover:text-amber-300 transition px-2.5 py-1.5 rounded-lg">Profil</button>
+          </div>
+
+          <!-- Menu Pengelola SKPD -->
+          <div id="nav-group-pengelola" class="hidden flex items-center gap-1 sm:gap-2">
+            <button type="button" id="btn-peng-beranda" class="nav-item text-xs sm:text-sm font-medium text-slate-200 hover:text-amber-300 transition px-2.5 py-1.5 rounded-lg">Beranda</button>
+            <button type="button" id="btn-peng-rekap" class="nav-item text-xs sm:text-sm font-medium text-slate-200 hover:text-amber-300 transition px-2.5 py-1.5 rounded-lg">Rekap Usul</button>
+            <button type="button" id="btn-peng-batas" class="nav-item text-xs sm:text-sm font-medium text-slate-200 hover:text-amber-300 transition px-2.5 py-1.5 rounded-lg">Atur Batas</button>
+          </div>
+
+          <!-- Menu Verifikator / Super Admin / Pemantau (Siap untuk Tahap 3B & 3C) -->
+          <div id="nav-group-admin" class="hidden flex items-center gap-1 sm:gap-2">
+            <button type="button" id="btn-adm-beranda" class="nav-item text-xs sm:text-sm font-medium text-slate-200 hover:text-amber-300 transition px-2.5 py-1.5 rounded-lg">Beranda</button>
+            <button type="button" id="btn-adm-rekap" class="nav-item text-xs sm:text-sm font-medium text-slate-200 hover:text-amber-300 transition px-2.5 py-1.5 rounded-lg">Rekap Usul</button>
+            <button type="button" id="btn-adm-pengaturan" class="hidden nav-item text-xs sm:text-sm font-medium text-slate-200 hover:text-amber-300 transition px-2.5 py-1.5 rounded-lg">Pengaturan</button>
+          </div>
+
+          <!-- Tombol Keluar Bulat Hover Merah -->
+          <button type="button" id="btn-logout" title="Keluar"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-rose-600 text-slate-200 hover:text-white border border-white/15 hover:border-rose-500 flex items-center justify-center transition ml-1">
+            <i class="fa-solid fa-right-from-bracket text-sm"></i>
+          </button>
+        </div>
+      </div>
+      <div class="h-[3px] gold-strip"></div>
+    </header>
+
+    <!-- Main Content (Lega untuk Monitor 17"+) -->
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <!-- VIEW: PROFIL (11 FIELD PINTAR) -->
+      <section id="view-profil" class="hidden">
+        <div id="profil-warning-banner" class="hidden mb-5 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-start gap-3">
+          <i class="fa-solid fa-triangle-exclamation mt-0.5 text-amber-600"></i>
+          <div><strong>Profil Belum Lengkap!</strong> Lengkapi seluruh data profil di bawah ini agar menu layanan usulan dapat dibuka.</div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-slate-900 mb-1">Profil Pegawai</h2>
+          <p class="text-xs text-slate-500 mb-5">Pastikan data sesuai SK terakhir. Data ini otomatis direkam sebagai <em>snapshot</em> saat membuat usulan.</p>
+
+          <form id="profil-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">NIP</label>
+              <input type="text" id="prof-nip" disabled class="w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+              <input type="text" id="prof-nama" disabled class="w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Status Kepegawaian</label>
+              <input type="text" id="prof-status" disabled class="w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor WA Aktif</label>
+              <input type="tel" id="prof-wa" required placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+
+            <!-- 1 & 2. Unit Kerja -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Unit Kerja/Organisasi</label>
+              <select id="prof-jenis-unit" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            </div>
+            <div id="wrap-nama-unit" class="hidden">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Unit Kerja/Organisasi</label>
+              <input type="text" id="prof-nama-unit" placeholder="Contoh: SDN 1 Paringin / Bidang MPK" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Unit Organisasi Induk (SKPD)</label>
+              <select id="prof-unor" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            </div>
+
+            <!-- 3, 4, 5. Golongan & Pangkat -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Golongan Saat Ini</label>
+              <select id="prof-golongan" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            </div>
+            <div id="wrap-pangkat">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Pangkat (Otomatis)</label>
+              <input type="text" id="prof-pangkat" readonly class="w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">TMT Golongan</label>
+              <input type="date" id="prof-tmt-gol" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+
+            <!-- 6 & 7. TTL -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat Lahir</label>
+              <input type="text" id="prof-tempat-lahir" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Lahir</label>
+              <input type="date" id="prof-tgl-lahir" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+
+            <!-- 8, 9, 10. Jabatan -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Jabatan Saat Ini</label>
+              <select id="prof-jenis-jabatan" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Jabatan</label>
+              <select id="prof-nama-jabatan" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            </div>
+            <div id="wrap-jenjang-jf" class="hidden">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Jenjang Jabatan Fungsional</label>
+              <select id="prof-jenjang-jf" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">TMT Jabatan</label>
+              <input type="date" id="prof-tmt-jab" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+
+            <div class="sm:col-span-2 pt-2">
+              <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm transition shadow-sm">
+                Simpan Profil
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW: BERANDA -->
+      <section id="view-beranda" class="hidden space-y-6">
+        <div class="bg-navy-grad border-l-4 border-amber-400 rounded-2xl p-6 text-white shadow-md">
+          <p class="text-xs uppercase tracking-wider text-indigo-100 font-semibold">Selamat Datang</p>
+          <h2 id="dash-nama" class="text-xl font-bold mt-1">-</h2>
+          <p id="dash-info" class="text-sm text-indigo-100 mt-1">-</p>
+        </div>
+
+        <!-- AKORDION: BUAT USULAN BARU -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button type="button" id="btn-toggle-layanan"
+            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <i class="fa-solid fa-plus text-base"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Buat Usulan Baru</h3>
+                <p class="text-xs text-slate-500">Klik untuk memilih jenis layanan kepegawaian</p>
+              </div>
+            </div>
+            <i id="icon-toggle-layanan" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+          </button>
+
+          <div id="wrap-grid-layanan" class="hidden border-t border-slate-100 p-4 bg-slate-50/50">
+            <div id="grid-layanan" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">Riwayat Usulan Saya</h3>
+          <div id="list-usulan-saya" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: PANEL PENGELOLA SKPD -->
+      <section id="view-pengelola" class="hidden space-y-5">
+        <!-- SUB-VIEW 1: BERANDA STATISTIK PENGELOLA -->
+        <div id="peng-sub-beranda" class="space-y-5">
+          <div class="bg-navy-grad border-l-4 border-amber-400 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Ringkasan Usulan SKPD</p>
+              <h2 id="pengelola-unor-title" class="text-lg sm:text-xl font-bold mt-0.5">-</h2>
+              <p id="pengelola-akun-info" class="text-xs text-slate-300 mt-1">-</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs text-slate-300">Periode:</span>
+              <select id="peng-dash-periode"
+                class="px-3 py-2 rounded-xl bg-white/10 border border-amber-300/40 text-white text-xs font-semibold outline-none [&>option]:text-slate-900"></select>
+            </div>
+          </div>
+
+          <!-- Kartu Statistik Verifikasi SKPD -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-slate-500 uppercase">Total Usul</p>
+              <p id="stat-peng-total" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-slate-500 uppercase">Menunggu</p>
+              <p id="stat-peng-menunggu" class="text-2xl font-bold text-slate-600 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-blue-600 uppercase">Proses Verval</p>
+              <p id="stat-peng-proses" class="text-2xl font-bold text-blue-700 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-amber-600 uppercase">BTS</p>
+              <p id="stat-peng-bts" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-emerald-600 uppercase">ACC / Sesuai</p>
+              <p id="stat-peng-acc" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-rose-600 uppercase">TMS</p>
+              <p id="stat-peng-tms" class="text-2xl font-bold text-rose-600 mt-1">0</p>
+            </div>
+          </div>
+
+          <!-- Ringkasan Progres di BKPSDM (Horizontal) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-bold text-slate-700 uppercase">Progres di BKPSDM (Periode Terpilih)</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">Pantauan lanjutan status verifikasi tingkat instansi untuk usulan SKPD Anda.</p>
+              </div>
+              <span id="stat-peng-bkpsdm-pct" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">0% Terbit SK</span>
+            </div>
+
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="stat-peng-bkpsdm-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1 text-center">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                <p class="text-[10px] font-semibold text-slate-500 uppercase">Belum Diproses</p>
+                <p id="stat-peng-bkpsdm-belum" class="text-lg font-bold text-slate-700 mt-0.5">0</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                <p class="text-[10px] font-semibold text-blue-600 uppercase">Proses / SIASN</p>
+                <p id="stat-peng-bkpsdm-proses" class="text-lg font-bold text-blue-700 mt-0.5">0</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-100">
+                <p class="text-[10px] font-semibold text-amber-600 uppercase">BTS</p>
+                <p id="stat-peng-bkpsdm-bts" class="text-lg font-bold text-amber-600 mt-0.5">0</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                <p class="text-[10px] font-semibold text-emerald-600 uppercase">Terbit SK</p>
+                <p id="stat-peng-bkpsdm-selesai" class="text-lg font-bold text-emerald-600 mt-0.5">0</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-100 col-span-2 sm:col-span-1">
+                <p class="text-[10px] font-semibold text-rose-600 uppercase">TMS</p>
+                <p id="stat-peng-bkpsdm-tms" class="text-lg font-bold text-rose-600 mt-0.5">0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 2: REKAP USUL -->
+        <div id="peng-sub-rekap" class="hidden space-y-4">
+          <!-- Toolbar Filter & Aksi -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+              <!-- Filter Periode (Wajib Aktif, Tanpa Semua Periode) -->
+              <div class="lg:col-span-2">
+                <select id="peng-filter-periode" title="Periode KP"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-[#132F5B] outline-none"></select>
+              </div>
+
+              <!-- Filter Golongan Tujuan -->
+              <div class="lg:col-span-2">
+                <select id="peng-filter-gol" title="Golongan Tujuan"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-[#132F5B] outline-none">
+                  <option value="">Semua Gol. Tujuan</option>
+                </select>
+              </div>
+
+              <!-- Filter Status Bertingkat (SKPD & BKPSDM) -->
+              <div class="lg:col-span-3">
+                <select id="peng-filter-status" title="Filter Status"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-[#132F5B] outline-none">
+                  <option value="">Semua Status</option>
+                  <optgroup label="── Status SKPD ──">
+                    <option value="skpd::Menunggu">SKPD: Menunggu</option>
+                    <option value="skpd::Proses – Verval">SKPD: Proses – Verval</option>
+                    <option value="skpd::BTS – Perlu Perbaikan">SKPD: BTS – Perlu Perbaikan</option>
+                    <option value="skpd::TMS – Ditolak/Ditunda/Batal">SKPD: TMS – Ditolak/Ditunda/Batal</option>
+                    <option value="skpd::ACC – Profil/Berkas Sesuai">SKPD: ACC – Profil/Berkas Sesuai</option>
+                  </optgroup>
+                  <optgroup label="── Status BKPSDM ──">
+                    <option value="bkpsdm::Belum Diproses">BKPSDM: Belum Diproses</option>
+                    <option value="bkpsdm::Proses – Verval">BKPSDM: Proses – Verval</option>
+                    <option value="bkpsdm::BTS – Perlu Perbaikan">BKPSDM: BTS – Perlu Perbaikan</option>
+                    <option value="bkpsdm::TMS – Ditolak/Ditunda/Batal">BKPSDM: TMS – Ditolak/Ditunda/Batal</option>
+                    <option value="bkpsdm::ACC – Profil/Berkas Sesuai">BKPSDM: ACC – Profil/Berkas Sesuai</option>
+                    <option value="bkpsdm::ACC – Diinput ke SIASN">BKPSDM: ACC – Diinput ke SIASN</option>
+                    <option value="bkpsdm::ACC – Dikirim ke BKN">BKPSDM: ACC – Dikirim ke BKN</option>
+                    <option value="bkpsdm::Proses – Menunggu Pertek BKN">BKPSDM: Menunggu Pertek BKN</option>
+                    <option value="bkpsdm::Pertek BKN Terbit – Proses SK">BKPSDM: Pertek Terbit – Proses SK</option>
+                    <option value="bkpsdm::Selesai – Terbit SK">BKPSDM: Selesai – Terbit SK</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- Pencarian Nama / NIP (+ Jenis KP secara tersembunyi) -->
+              <div class="lg:col-span-5 flex flex-wrap sm:flex-nowrap gap-2">
+                <div class="relative flex-1 min-w-[160px]">
+                  <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input type="text" id="peng-search" placeholder="Cari Nama atau NIP..."
+                    class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-[#132F5B]" />
+                </div>
+
+                <button type="button" id="btn-peng-refresh" title="Muat Ulang Data"
+                  class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
+                  <i class="fa-solid fa-rotate"></i>
+                </button>
+
+                <!-- Dropdown Unduh (PDF & Excel) -->
+                <div class="relative shrink-0">
+                  <button type="button" id="btn-peng-unduh"
+                    class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i><span>Unduh</span>
+                  </button>
+                  <div id="menu-peng-unduh" class="hidden absolute right-0 mt-1.5 w-40 bg-white rounded-xl shadow-lg border border-slate-200 py-1 z-20 text-xs">
+                    <button type="button" id="btn-export-excel" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-medium flex items-center gap-2">
+                      <i class="fa-solid fa-file-excel text-emerald-600"></i>Excel (.xlsx)
+                    </button>
+                    <button type="button" id="btn-export-pdf" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-medium flex items-center gap-2">
+                      <i class="fa-solid fa-file-pdf text-rose-600"></i>PDF (.pdf)
+                    </button>
+                    <button type="button" id="btn-peng-export-log" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-medium flex items-center gap-2 border-t border-slate-100">
+                      <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i>Log Evaluasi (.xlsx)
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" id="btn-open-titipan"
+                  class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold transition shrink-0">
+                  <i class="fa-solid fa-plus mr-1"></i>Tambah Usul
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Rekap 6 Kolom -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs align-top">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                  <tr>
+                    <th class="px-3.5 py-3 min-w-[210px]">Pengusul</th>
+                    <th class="px-3.5 py-3 min-w-[140px]">Gol_Tujuan</th>
+                    <th class="px-3.5 py-3 min-w-[190px]">Status_SKPD</th>
+                    <th class="px-3.5 py-3 min-w-[190px]">Status_BKPSDM</th>
+                    <th class="px-3.5 py-3 min-w-[170px]">Tgp_Pengusul</th>
+                    <th class="px-3.5 py-3 text-right min-w-[125px]">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-pengelola" class="divide-y divide-slate-100 [&_td]:align-top"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 3: ATUR BATAS LOKAL SKPD -->
+        <div id="peng-sub-batas" class="hidden max-w-2xl">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Atur Batas Masa Pengusulan Lokal (WITA)</h3>
+              <p class="text-xs text-slate-500 mt-1">
+                Anda dapat mempersempit jadwal pengusulan bagi pegawai di SKPD Anda (harus berada di dalam rentang jadwal global BKPSDM).
+              </p>
+            </div>
+            <form id="form-batas-lokal" class="space-y-4">
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Periode Kenaikan Pangkat</label>
+                <select id="batas-periode" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="1 Februari 2027">1 Februari 2027</option>
+                  <option value="1 April 2027">1 April 2027</option>
+                </select>
+              </div>
+
+              <!-- Info Jadwal Global BKPSDM -->
+              <div id="batas-global-info" class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1">
+                <p class="font-bold"><i class="fa-solid fa-circle-info mr-1.5 text-blue-600"></i>Jadwal Global BKPSDM:</p>
+                <p class="text-slate-600">Memuat jadwal global...</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Mulai Dibuka (WITA)</label>
+                  <input type="datetime-local" id="batas-mulai" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Ditutup Pada (WITA)</label>
+                  <input type="datetime-local" id="batas-selesai" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <div class="flex justify-end pt-2">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#132F5B] hover:bg-[#0B1D3A] text-white text-xs font-semibold">
+                  Simpan Batas Lokal SKPD
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIEW: PANEL VERIFIKATOR & SUPER ADMIN ================= -->
+      <section id="view-verifikator" class="hidden space-y-5">
+        <!-- SUB-VIEW 1: BERANDA STATISTIK INSTANSI -->
+        <div id="adm-sub-beranda" class="space-y-5">
+          <div class="bg-navy-grad border-l-4 border-amber-400 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Ringkasan Usulan Tingkat Instansi</p>
+              <h2 class="text-lg sm:text-xl font-bold mt-0.5">Pemerintah Kabupaten Balangan</h2>
+              <p id="adm-akun-info" class="text-xs text-slate-300 mt-1">-</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs text-slate-300">Periode:</span>
+              <select id="adm-dash-periode"
+                class="px-3 py-2 rounded-xl bg-white/10 border border-amber-300/40 text-white text-xs font-semibold outline-none [&>option]:text-slate-900"></select>
+            </div>
+          </div>
+
+          <!-- Kartu Statistik Instansi -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-slate-500 uppercase">Total Usul</p>
+              <p id="stat-adm-total" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-slate-500 uppercase">Belum Diproses</p>
+              <p id="stat-adm-belum" class="text-2xl font-bold text-slate-600 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-blue-600 uppercase">Proses / SIASN</p>
+              <p id="stat-adm-proses" class="text-2xl font-bold text-blue-700 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-amber-600 uppercase">BTS</p>
+              <p id="stat-adm-bts" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-emerald-600 uppercase">Terbit SK</p>
+              <p id="stat-adm-selesai" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-[11px] font-semibold text-rose-600 uppercase">TMS</p>
+              <p id="stat-adm-tms" class="text-2xl font-bold text-rose-600 mt-1">0</p>
+            </div>
+          </div>
+
+          <!-- Ringkasan Cepat per SKPD -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-xs font-bold text-slate-700 uppercase mb-3">Sebaran Usulan per SKPD (Periode Terpilih)</h3>
+            <div id="adm-skpd-summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 2: REKAP USUL INSTANSI -->
+        <div id="adm-sub-rekap" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+              <!-- Filter Periode -->
+              <div class="lg:col-span-2">
+                <select id="adm-filter-periode" title="Periode KP"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-[#132F5B] outline-none"></select>
+              </div>
+
+              <!-- Filter Unor Induk / SKPD (Nama Pendek) -->
+              <div class="lg:col-span-2">
+                <select id="adm-filter-unor" title="Filter SKPD"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-[#132F5B] outline-none">
+                  <option value="">Semua SKPD</option>
+                </select>
+              </div>
+
+              <!-- Filter Golongan Tujuan -->
+              <div class="lg:col-span-2">
+                <select id="adm-filter-gol" title="Golongan Tujuan"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-[#132F5B] outline-none">
+                  <option value="">Semua Gol. Tujuan</option>
+                </select>
+              </div>
+
+              <!-- Filter Status Bertingkat -->
+              <div class="lg:col-span-2">
+                <select id="adm-filter-status" title="Filter Status"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-[#132F5B] outline-none">
+                  <option value="">Semua Status</option>
+                  <optgroup label="── Status SKPD ──">
+                    <option value="skpd::Menunggu">SKPD: Menunggu</option>
+                    <option value="skpd::Proses – Verval">SKPD: Proses – Verval</option>
+                    <option value="skpd::BTS – Perlu Perbaikan">SKPD: BTS – Perlu Perbaikan</option>
+                    <option value="skpd::TMS – Ditolak/Ditunda/Batal">SKPD: TMS – Ditolak/Ditunda/Batal</option>
+                    <option value="skpd::ACC – Profil/Berkas Sesuai">SKPD: ACC – Profil/Berkas Sesuai</option>
+                  </optgroup>
+                  <optgroup label="── Status BKPSDM ──">
+                    <option value="bkpsdm::Belum Diproses">BKPSDM: Belum Diproses</option>
+                    <option value="bkpsdm::Proses – Verval">BKPSDM: Proses – Verval</option>
+                    <option value="bkpsdm::BTS – Perlu Perbaikan">BKPSDM: BTS – Perlu Perbaikan</option>
+                    <option value="bkpsdm::TMS – Ditolak/Ditunda/Batal">BKPSDM: TMS – Ditolak/Ditunda/Batal</option>
+                    <option value="bkpsdm::ACC – Profil/Berkas Sesuai">BKPSDM: ACC – Profil/Berkas Sesuai</option>
+                    <option value="bkpsdm::ACC – Diinput ke SIASN">BKPSDM: ACC – Diinput ke SIASN</option>
+                    <option value="bkpsdm::ACC – Dikirim ke BKN">BKPSDM: ACC – Dikirim ke BKN</option>
+                    <option value="bkpsdm::Proses – Menunggu Pertek BKN">BKPSDM: Menunggu Pertek BKN</option>
+                    <option value="bkpsdm::Pertek BKN Terbit – Proses SK">BKPSDM: Pertek Terbit – Proses SK</option>
+                    <option value="bkpsdm::Selesai – Terbit SK">BKPSDM: Selesai – Terbit SK</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- Pencarian + Refresh + Unduh -->
+              <div class="lg:col-span-4 flex flex-wrap sm:flex-nowrap gap-2">
+                <div class="relative flex-1 min-w-[150px]">
+                  <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input type="text" id="adm-search" placeholder="Cari Nama atau NIP..."
+                    class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-[#132F5B]" />
+                </div>
+
+                <button type="button" id="btn-adm-refresh" title="Muat Ulang Data"
+                  class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
+                  <i class="fa-solid fa-rotate"></i>
+                </button>
+
+                <div class="relative shrink-0">
+                  <button type="button" id="btn-adm-unduh"
+                    class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i><span>Unduh</span>
+                  </button>
+                  <div id="menu-adm-unduh" class="hidden absolute right-0 mt-1.5 w-40 bg-white rounded-xl shadow-lg border border-slate-200 py-1 z-20 text-xs">
+                    <button type="button" id="btn-adm-export-excel" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-medium flex items-center gap-2">
+                      <i class="fa-solid fa-file-excel text-emerald-600"></i>Excel (.xlsx)
+                    </button>
+                    <button type="button" id="btn-adm-export-pdf" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-medium flex items-center gap-2">
+                      <i class="fa-solid fa-file-pdf text-rose-600"></i>PDF (.pdf)
+                    </button>
+                    <button type="button" id="btn-adm-export-log" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-medium flex items-center gap-2 border-t border-slate-100">
+                      <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i>Log Evaluasi (.xlsx)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Rekap 7 Kolom (Rata Atas) -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                  <tr>
+                    <th class="px-3.5 py-3 min-w-[205px]">Pengusul</th>
+                    <th class="px-3.5 py-3 min-w-[130px]">Gol_Tujuan</th>
+                    <th class="px-3.5 py-3 min-w-[170px]">Status_SKPD</th>
+                    <th class="px-3.5 py-3 min-w-[175px]">Status_BKPSDM</th>
+                    <th class="px-3.5 py-3 min-w-[155px]">Tgp_Pengusul</th>
+                    <th class="px-3.5 py-3 min-w-[180px]">Ket_Internal</th>
+                    <th class="px-3.5 py-3 text-right min-w-[140px]">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-verifikator" class="divide-y divide-slate-100 [&_td]:align-top"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 3: PENGATURAN (KHUSUS SUPER ADMIN) -->
+        <div id="adm-sub-pengaturan" class="hidden space-y-5 max-w-4xl">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Pengaturan Periode KP & Batas Waktu Global (WITA)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Periode yang dicentang aktif akan otomatis tampil sebagai pilihan di panel Pengusul, Pengelola, dan Verifikator.</p>
+              </div>
+              <button type="button" id="btn-tambah-periode-row"
+                class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold transition">
+                <i class="fa-solid fa-plus mr-1"></i>Tambah Periode
+              </button>
+            </div>
+
+            <div id="list-pengaturan-periode" class="space-y-3"></div>
+
+            <div class="flex justify-end pt-3 border-t border-slate-100">
+              <button type="button" id="btn-simpan-pengaturan-periode"
+                class="px-5 py-2.5 rounded-xl bg-[#132F5B] hover:bg-[#0B1D3A] text-white text-xs font-bold shadow-sm transition">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Pengaturan Periode
+              </button>
+            </div>
+          </div>
+
+          <!-- Kartu 2: Master SKPD (Unor Induk) & Singkatan -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Master SKPD (Unor Induk) & Singkatan</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Atur singkatan agar tampilan filter dan tabel lebih ringkas. Anda juga dapat menambah SKPD baru jika ada pemekaran.</p>
+              </div>
+              <button type="button" id="btn-tambah-skpd-row"
+                class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold transition">
+                <i class="fa-solid fa-plus mr-1"></i>Tambah SKPD
+              </button>
+            </div>
+
+            <div class="max-h-[420px] overflow-y-auto pr-1 space-y-2" id="list-pengaturan-skpd"></div>
+
+            <div class="flex justify-end pt-3 border-t border-slate-100">
+              <button type="button" id="btn-simpan-pengaturan-skpd"
+                class="px-5 py-2.5 rounded-xl bg-[#132F5B] hover:bg-[#0B1D3A] text-white text-xs font-bold shadow-sm transition">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Master SKPD & Singkatan
+              </button>
+            </div>
+          </div>
+
+          <!-- Kartu 3: Manajemen Akun Admin (Pengelola, Verifikator, Pemantau, Super Admin) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Manajemen Akun Admin & Pengelola</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Buat, ubah, atau aktif/nonaktifkan akun Pengelola SKPD, Verifikator, Pemantau, dan Super Admin.</p>
+              </div>
+              <button type="button" id="btn-toggle-form-admin"
+                class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold transition">
+                <i class="fa-solid fa-user-plus mr-1"></i>Tambah Akun
+              </button>
+            </div>
+
+            <!-- Form Tambah Akun Baru (Lipat) -->
+            <form id="form-tambah-admin" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3 text-xs">
+              <p class="font-bold text-[#132F5B] uppercase">Buat Akun Baru</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Username (tanpa @simpelblg.id)</label>
+                  <input type="text" id="adm-new-user" required placeholder="cth: setda / rini / pimpinan"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono lowercase" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Nama Tampilan</label>
+                  <input type="text" id="adm-new-nama" required placeholder="cth: Umpeg Setda / Kepala BKPSDM"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Peran (Role)</label>
+                  <select id="adm-new-role" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                    <option value="pengelola">Pengelola SKPD</option>
+                    <option value="verifikator">Verifikator BKPSDM</option>
+                    <option value="pemantau">Pemantau (Pimpinan)</option>
+                    <option value="superadmin">Super Admin</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Password Awal (Min. 6 Karakter)</label>
+                  <input type="text" id="adm-new-pw" required minlength="6" placeholder="cth: balangan2027"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono" />
+                </div>
+                <div id="adm-wrap-new-unor" class="sm:col-span-2">
+                  <label class="block font-semibold text-slate-600 mb-1">Unit Organisasi Induk (SKPD)</label>
+                  <select id="adm-new-unor" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white"></select>
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 pt-2">
+                <button type="button" id="btn-batal-form-admin"
+                  class="px-3.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold">Batal</button>
+                <button type="submit"
+                  class="px-4 py-2 rounded-lg bg-[#132F5B] hover:bg-[#0B1D3A] text-white font-bold">
+                  <i class="fa-solid fa-check mr-1"></i>Buat Akun Sekarang
+                </button>
+              </div>
+            </form>
+
+            <!-- Daftar Akun Admin -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                  <tr>
+                    <th class="px-3.5 py-2.5">Nama & Username</th>
+                    <th class="px-3.5 py-2.5">Peran</th>
+                    <th class="px-3.5 py-2.5">SKPD / Cakupan</th>
+                    <th class="px-3.5 py-2.5">Status</th>
+                    <th class="px-3.5 py-2.5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-pengaturan-admin" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- MODAL VERVAL VERIFIKATOR (+ EDIT DATA + KETERANGAN INTERNAL + UNGGAH SK) -->
+      <div id="modal-verval-verifikator" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+          <div class="bg-navy-grad text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
+            <div>
+              <h2 id="vv-title" class="text-base font-bold text-white">Verifikasi BKPSDM</h2>
+              <p id="vv-subtitle" class="text-xs text-slate-300 mt-0.5">-</p>
+            </div>
+            <button type="button" id="btn-close-vv" class="text-white/70 hover:text-white p-1 transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+          </div>
+          
+          <div class="h-[3px] gold-strip shrink-0"></div>
+          <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+
+          <!-- Ringkasan Snapshot + Toggle Edit -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-slate-700 uppercase text-[11px]">Data Pengusul & Usulan</p>
+              <button type="button" id="btn-toggle-vv-edit"
+                class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold transition">
+                <i class="fa-solid fa-pen-to-square mr-1"></i>Edit Data
+              </button>
+            </div>
+            <div id="vv-info-box"></div>
+          </div>
+
+          <!-- Panel Lipat Edit Data (Verifikator) -->
+          <form id="form-vv-edit" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3 text-xs">
+            <p class="font-bold text-indigo-900"><i class="fa-solid fa-wrench mr-1"></i>Perbaikan Data Usulan (Verifikator)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="sm:col-span-2">
+                <label class="block font-semibold text-slate-600 mb-1">Nama Unit Kerja</label>
+                <input type="text" id="vve-unit" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Golongan Saat Ini</label>
+                <select id="vve-gol-asal" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"></select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">TMT Golongan</label>
+                <input type="date" id="vve-tmt-gol" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Nama Jabatan Saat Ini</label>
+                <input type="text" id="vve-jabatan" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">No. WA Aktif</label>
+                <input type="tel" id="vve-wa" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Periode KP</label>
+                <select id="vve-periode" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"></select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Jenis Kenaikan Pangkat</label>
+                <select id="vve-jenis-kp" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
+                  <option value="Reguler – Pelaksana">Reguler – Pelaksana</option>
+                  <option value="Pilihan – Struktural">Pilihan – Struktural</option>
+                  <option value="Pilihan – Fungsional">Pilihan – Fungsional</option>
+                  <option value="Pilihan – Penyesuaian Ijazah">Pilihan – Penyesuaian Ijazah</option>
+                  <option value="Pilihan – Kenaikan Pangkat Luar Biasa">Pilihan – Kenaikan Pangkat Luar Biasa</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Golongan Tujuan</label>
+                <select id="vve-gol-tujuan" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"></select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Nama Atasan Langsung</label>
+                <input type="text" id="vve-atasan" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-semibold text-slate-600 mb-1">NIP/NIK Atasan (Opsional)</label>
+                <input type="text" id="vve-nip-atasan" maxlength="18" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-mono" />
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="button" id="btn-batal-vv-edit" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold">Batal</button>
+              <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Simpan Perbaikan Data</button>
+            </div>
+          </form>
+
+          <!-- Info Catatan Pengelola & Tanggapan Pengusul -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="flex justify-between items-center gap-1">
+                <p class="font-bold text-amber-900">Status SKPD</p>
+                <span id="vv-catskpd-time" class="text-[10px] text-amber-700"></span>
+              </div>
+              <p id="vv-status-skpd" class="font-semibold text-slate-800 mt-1">-</p>
+              <p id="vv-catskpd" class="text-slate-700 mt-0.5 whitespace-pre-line">-</p>
+            </div>
+            <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+              <div class="flex justify-between items-center gap-1">
+                <p class="font-bold text-blue-900">Tanggapan Pengusul</p>
+                <span id="vv-tanggapan-time" class="text-[10px] text-blue-700"></span>
+              </div>
+              <p id="vv-tanggapan" class="text-slate-700 mt-1 whitespace-pre-line">-</p>
+            </div>
+          </div>
+
+          <!-- Tampilan Read-Only Khusus Pemantau -->
+          <div id="vv-readonly-box" class="hidden space-y-3 pt-2 border-t border-slate-100 text-xs"></div>
+
+          <!-- Form Keputusan Verifikator -->
+          <form id="form-verval-verifikator" class="space-y-3.5 pt-2 border-t border-slate-100">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status Verifikasi BKPSDM</label>
+              <select id="vv-status" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="Belum Diproses">Belum Diproses</option>
+                <option value="Proses – Verval">Proses – Verval</option>
+                <option value="BTS – Perlu Perbaikan">BTS – Perlu Perbaikan</option>
+                <option value="TMS – Ditolak/Ditunda/Batal">TMS – Ditolak/Ditunda/Batal</option>
+                <option value="ACC – Profil/Berkas Sesuai">ACC – Profil/Berkas Sesuai</option>
+                <option value="ACC – Diinput ke SIASN">ACC – Diinput ke SIASN</option>
+                <option value="ACC – Dikirim ke BKN">ACC – Dikirim ke BKN</option>
+                <option value="Proses – Menunggu Pertek BKN">Proses – Menunggu Pertek BKN</option>
+                <option value="Pertek BKN Terbit – Proses SK">Pertek BKN Terbit – Proses SK</option>
+                <option value="Selesai – Terbit SK">Selesai – Terbit SK</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Catatan BKPSDM (Terlihat oleh Pengusul & Pengelola)</label>
+              <textarea id="vv-catatan" rows="2" placeholder="Tulis catatan verifikasi untuk Pengusul / Pengelola..."
+                class="w-full p-3 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="block text-xs font-bold text-slate-700">
+                  <i class="fa-solid fa-eye-slash mr-1 text-slate-500"></i>Keterangan Internal Tim BKPSDM
+                </label>
+                <div id="vv-badges-verifikator" class="flex flex-wrap gap-1"></div>
+              </div>
+              <textarea id="vv-internal" rows="2" placeholder="Catatan koordinasi antar verifikator (tidak terlihat oleh Pengusul & Pengelola)..."
+                class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
+            </div>
+
+            <!-- Area File SK (Unggah PDF ke GAS atau Tempel Link) -->
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+              <label class="block text-xs font-bold text-emerald-900">
+                <i class="fa-solid fa-file-pdf mr-1 text-rose-600"></i>File SK Kenaikan Pangkat (PDF)
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="file" id="vv-sk-file" accept="application/pdf"
+                  class="flex-1 text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#132F5B] file:text-white hover:file:bg-[#0B1D3A]" />
+                <button type="button" id="btn-vv-upload-sk"
+                  class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition">
+                  <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Unggah PDF
+                </button>
+              </div>
+              <input type="url" id="vv-sk-url" placeholder="Atau tempel link Google Drive file SK (otomatis terisi setelah unggah)..."
+                class="w-full px-3 py-2 rounded-lg border border-emerald-300 bg-white text-xs" />
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" id="btn-batal-vv" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold">Batal</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-[#132F5B] hover:bg-[#0B1D3A] text-white text-xs font-semibold">Simpan Verifikasi BKPSDM</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      </div>
+
+      <!-- MODAL VERVAL PENGELOLA (+ EDIT TERBATAS) -->
+      <div id="modal-verval-pengelola" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+          <div class="bg-navy-grad text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
+            <div>
+              <h2 id="vp-title" class="text-base font-bold text-white">Verifikasi Usulan</h2>
+              <p id="vp-subtitle" class="text-xs text-slate-300 mt-0.5">-</p>
+            </div>
+            <button type="button" id="btn-close-vp" class="text-white/70 hover:text-white p-1 transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+          </div>
+          <div class="h-[3px] gold-strip shrink-0"></div>
+          <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+
+          <!-- Ringkasan Snapshot & Tombol Toggle Edit Terbatas -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-slate-700 uppercase text-[11px]">Data Pengusul & Usulan</p>
+              <button type="button" id="btn-toggle-vp-edit"
+                class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold transition">
+                <i class="fa-solid fa-pen-to-square mr-1"></i>Edit Data Keliru
+              </button>
+            </div>
+            <div id="vp-info-box"></div>
+          </div>
+
+          <!-- Panel Lipat: Edit Data Terbatas (Snapshot & Usulan) -->
+          <form id="form-vp-edit" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-indigo-900"><i class="fa-solid fa-wrench mr-1"></i>Perbaikan Data Usulan (Terbatas)</p>
+              <span class="text-[10px] text-indigo-700">Hanya mengubah snapshot usulan ini</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="sm:col-span-2">
+                <label class="block font-semibold text-slate-600 mb-1">Nama Unit Kerja (Kosongkan jika Unor Induk)</label>
+                <input type="text" id="vpe-unit" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Golongan Saat Ini</label>
+                <select id="vpe-gol-asal" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"></select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">TMT Golongan</label>
+                <input type="date" id="vpe-tmt-gol" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Nama Jabatan Saat Ini</label>
+                <input type="text" id="vpe-jabatan" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">No. WA Aktif</label>
+                <input type="tel" id="vpe-wa" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Jenis Kenaikan Pangkat</label>
+                <select id="vpe-jenis-kp" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
+                  <option value="Reguler – Pelaksana">Reguler – Pelaksana</option>
+                  <option value="Pilihan – Struktural">Pilihan – Struktural</option>
+                  <option value="Pilihan – Fungsional">Pilihan – Fungsional</option>
+                  <option value="Pilihan – Penyesuaian Ijazah">Pilihan – Penyesuaian Ijazah</option>
+                  <option value="Pilihan – Kenaikan Pangkat Luar Biasa">Pilihan – Kenaikan Pangkat Luar Biasa</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Golongan Tujuan</label>
+                <select id="vpe-gol-tujuan" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"></select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Nama Atasan Langsung</label>
+                <input type="text" id="vpe-atasan" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">NIP/NIK Atasan (Opsional)</label>
+                <input type="text" id="vpe-nip-atasan" maxlength="18" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-mono" />
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="button" id="btn-batal-vp-edit" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold">Batal</button>
+              <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Simpan Perbaikan Data</button>
+            </div>
+          </form>
+
+          <!-- Tanggapan Pengusul & Catatan Verifikator -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+              <div class="flex justify-between items-center gap-1">
+                <p class="font-bold text-blue-900">Tanggapan Pengusul</p>
+                <span id="vp-tanggapan-time" class="text-[10px] text-blue-700"></span>
+              </div>
+              <p id="vp-tanggapan" class="text-slate-700 mt-1 whitespace-pre-line">-</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="flex justify-between items-center gap-1">
+                <p class="font-bold text-amber-900">Catatan BKPSDM</p>
+                <span id="vp-catver-time" class="text-[10px] text-amber-700"></span>
+              </div>
+              <p id="vp-catver" class="text-slate-700 mt-1 whitespace-pre-line">-</p>
+            </div>
+          </div>
+
+          <!-- Form Keputusan Verval Pengelola -->
+          <form id="form-verval-pengelola" class="space-y-3 pt-2 border-t border-slate-100">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status Verifikasi SKPD</label>
+              <select id="vp-status" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="Menunggu">Menunggu</option>
+                <option value="Proses – Verval">Proses – Verval</option>
+                <option value="BTS – Perlu Perbaikan">BTS – Perlu Perbaikan</option>
+                <option value="TMS – Ditolak/Ditunda/Batal">TMS – Ditolak/Ditunda/Batal</option>
+                <option value="ACC – Profil/Berkas Sesuai">ACC – Profil/Berkas Sesuai</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Pengelola (Terlihat oleh Pengusul & Verifikator)</label>
+              <textarea id="vp-catatan" rows="3" placeholder="Tulis catatan hasil verifikasi atau kekurangan berkas..."
+                class="w-full p-3 rounded-xl border border-slate-300 text-sm"></textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" id="btn-batal-vp" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold">Batal</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-[#132F5B] hover:bg-[#0B1D3A] text-white text-xs font-semibold">Simpan Verifikasi</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      </div>
+
+      <!-- MODAL TAMBAH USUL LENGKAP (PENGELOLA SKPD) -->
+      <div id="modal-tambah-usul" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+          <div class="bg-navy-grad text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
+            <div>
+              <h2 class="text-base font-bold text-white">Tambah Usul Kenaikan Pangkat</h2>
+              <p class="text-xs text-slate-300 mt-0.5">Input data profil & usulan pegawai. Data profil otomatis tersambung saat pegawai mendaftar.</p>
+            </div>
+            <button type="button" id="btn-close-tu" class="text-white/70 hover:text-white p-1 transition">
+              <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+          </div>
+          <div class="h-[3px] gold-strip shrink-0"></div>
+          <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+
+          <!-- Langkah 1: Cek NIP Pegawai -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <label class="block text-xs font-bold text-slate-700 uppercase">1. Cari NIP Pegawai (18 Digit)</label>
+            <div class="flex gap-2">
+              <input type="text" id="tu-nip" maxlength="18" inputmode="numeric" placeholder="Masukkan 18 digit NIP..."
+                class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono bg-white outline-none focus:ring-2 focus:ring-[#132F5B]" />
+              <button type="button" id="btn-tu-cek-nip"
+                class="px-4 py-2 rounded-xl bg-[#132F5B] hover:bg-[#0B1D3A] text-white text-xs font-semibold transition shrink-0">
+                <i class="fa-solid fa-magnifying-glass mr-1"></i>Cek NIP
+              </button>
+            </div>
+            <div id="tu-pegawai-info" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p id="tu-nama-pegawai" class="font-bold text-emerald-950 text-sm">-</p>
+                <p id="tu-autofill-note" class="text-[11px] text-emerald-700 mt-0.5">-</p>
+              </div>
+              <span id="tu-status-kepeg" class="px-2.5 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900 font-bold text-[11px]">-</span>
+            </div>
+          </div>
+
+          <!-- Langkah 2: Form Profil & Data Usulan KP -->
+          <form id="form-tambah-usul" class="hidden space-y-5 text-xs">
+            <!-- Bagian A: Data Profil Pegawai -->
+            <div class="space-y-3">
+              <h3 class="font-bold text-[#132F5B] uppercase tracking-wide border-b border-slate-100 pb-1.5">
+                2. Data Profil Pegawai
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block font-semibold text-slate-600 mb-1">Unit Organisasi Induk (SKPD)</label>
+                  <input type="text" id="tu-unor-induk" readonly
+                    class="w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-700 font-semibold" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Jenis Unit Kerja</label>
+                  <select id="tu-jenis-unit" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    <option value="Unor Induk">Unor Induk</option>
+                    <option value="Unit Kerja di Bawah Unor Induk">Unit Kerja di Bawah Unor Induk (UPT/Sekolah/Puskesmas)</option>
+                  </select>
+                </div>
+                <div id="tu-wrap-nama-unit" class="hidden">
+                  <label class="block font-semibold text-slate-600 mb-1">Nama Unit Kerja (Sekolah/UPT/Puskesmas)</label>
+                  <input type="text" id="tu-nama-unit" placeholder="Cth: SDN 1 Balangan"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Golongan Saat Ini</label>
+                  <select id="tu-gol-asal" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Pangkat Saat Ini</label>
+                  <input type="text" id="tu-pangkat-asal" readonly placeholder="Otomatis"
+                    class="w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-700" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">TMT Golongan</label>
+                  <input type="date" id="tu-tmt-gol" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Nomor WhatsApp Aktif</label>
+                  <input type="tel" id="tu-wa" required placeholder="08xxxxxxxxxx"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Tempat Lahir</label>
+                  <input type="text" id="tu-tempat-lahir" required placeholder="Cth: Balangan"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Tanggal Lahir</label>
+                  <input type="date" id="tu-tgl-lahir" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Jenis Jabatan</label>
+                  <select id="tu-jenis-jab" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    <option value="">-- Pilih Jenis Jabatan --</option>
+                    <option value="Struktural">Struktural</option>
+                    <option value="Fungsional">Fungsional</option>
+                    <option value="Pelaksana">Pelaksana</option>
+                  </select>
+                </div>
+                <div id="tu-wrap-jenjang-jf" class="hidden">
+                  <label class="block font-semibold text-slate-600 mb-1">Jenjang Jabatan Fungsional</label>
+                  <select id="tu-jenjang-jf" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    <option value="">-- Pilih Jenjang --</option>
+                    <option value="Pemula">Pemula</option>
+                    <option value="Terampil">Terampil</option>
+                    <option value="Mahir">Mahir</option>
+                    <option value="Penyelia">Penyelia</option>
+                    <option value="Ahli Pertama">Ahli Pertama</option>
+                    <option value="Ahli Muda">Ahli Muda</option>
+                    <option value="Ahli Madya">Ahli Madya</option>
+                    <option value="Ahli Utama">Ahli Utama</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Nama Jabatan Saat Ini</label>
+                  <input type="text" id="tu-nama-jab" required placeholder="Cth: Guru / Analis SDM Aparatur"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">TMT Jabatan</label>
+                  <input type="date" id="tu-tmt-jab" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian B: Data Usulan Kenaikan Pangkat -->
+            <div class="space-y-3 pt-2 border-t border-slate-100">
+              <h3 class="font-bold text-[#132F5B] uppercase tracking-wide border-b border-slate-100 pb-1.5">
+                3. Data Usulan Kenaikan Pangkat
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Periode Kenaikan Pangkat</label>
+                  <select id="tu-periode" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Jenis Kenaikan Pangkat</label>
+                  <select id="tu-jenis-kp" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    <option value="">-- Pilih Jenis KP --</option>
+                    <option value="Reguler – Pelaksana">Reguler – Pelaksana</option>
+                    <option value="Pilihan – Struktural">Pilihan – Struktural</option>
+                    <option value="Pilihan – Fungsional">Pilihan – Fungsional</option>
+                    <option value="Pilihan – Penyesuaian Ijazah">Pilihan – Penyesuaian Ijazah</option>
+                    <option value="Pilihan – Kenaikan Pangkat Luar Biasa">Pilihan – Kenaikan Pangkat Luar Biasa</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Golongan Tujuan</label>
+                  <select id="tu-gol-tujuan" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Pangkat Tujuan</label>
+                  <input type="text" id="tu-pangkat-tujuan" readonly placeholder="Otomatis"
+                    class="w-full px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-700" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Nama Atasan Langsung</label>
+                  <input type="text" id="tu-nama-atasan" required placeholder="Nama lengkap beserta gelar"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">NIP/NIK Atasan Langsung (Opsional)</label>
+                  <input type="text" id="tu-nip-atasan" maxlength="18" inputmode="numeric" placeholder="16–18 digit angka (boleh kosong)"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+              <button type="button" id="btn-batal-tu"
+                class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold">Batal</button>
+              <button type="submit"
+                class="px-5 py-2.5 rounded-xl bg-[#132F5B] hover:bg-[#0B1D3A] text-white text-xs font-bold shadow-sm">
+                <i class="fa-solid fa-paper-plane mr-1.5"></i>Simpan Usulan & Buat Folder
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      </div>
+
+      <!-- MODAL BUAT USULAN (SNAPSHOT -> FORM SPESIFIK) -->
+      <div id="modal-usulan" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+          <div class="bg-navy-grad text-white px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+            <h2 id="modal-usulan-title" class="text-base sm:text-lg font-bold text-white">Buat Usulan</h2>
+            <button type="button" id="btn-close-usulan" class="text-white/70 hover:text-white p-1 transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+          </div>
+          <div class="h-[3px] gold-strip shrink-0"></div>
+          <div class="p-6 overflow-y-auto">
+
+          <!-- Langkah 1: Pratinjau Snapshot Profil -->
+          <div id="step-snapshot" class="space-y-4">
+            <p class="text-xs text-slate-500">Periksa kembali data profil Anda di bawah ini sebelum melanjutkan. Data ini akan direkam sebagai <em>snapshot</em> usulan.</p>
+            <div id="snapshot-content" class="p-4 rounded-xl bg-slate-50 border border-slate-200"></div>
+            <div class="flex gap-2 justify-end pt-2">
+              <button type="button" id="btn-edit-profil-dulu" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold">Edit Profil Dulu</button>
+              <button type="button" id="btn-lanjut-form" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Data Sesuai, Lanjut</button>
+            </div>
+          </div>
+
+          <!-- Langkah 2: Form Data Spesifik -->
+          <form id="form-usulan-spesifik" class="hidden space-y-4">
+            <div id="dynamic-fields-box" class="space-y-3"></div>
+            <div class="flex justify-end pt-2">
+              <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+                Kirim Usulan & Buat Folder Berkas
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      </div>
+
+      <!-- MODAL DETAIL USULAN (STATUS, CATATAN, TANGGAPAN, SNAPSHOT, EDIT) -->
+      <div id="modal-detail-usulan" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+          <div class="bg-navy-grad text-white px-5 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
+            <div>
+              <h2 id="det-title" class="text-lg font-bold text-white">Detail Usulan</h2>
+              <div id="det-status-badges" class="flex flex-wrap gap-1.5 mt-1.5 text-[11px] font-semibold"></div>
+            </div>
+            <button type="button" id="btn-close-detail" class="text-white/70 hover:text-white p-1 transition">
+              <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+          </div>
+          <div class="h-[3px] gold-strip shrink-0"></div>
+          <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+
+          <!-- Catatan Pengelola (Atas) & Verifikator (Bawah) + Timestamp -->
+          <div class="rounded-xl bg-amber-50/90 border border-amber-200 p-4 space-y-3 text-xs">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <p class="font-bold text-amber-950"><i class="fa-solid fa-building-user mr-1 text-amber-700"></i>Catatan SKPD:</p>
+                <span id="det-catatan-pengelola-time" class="text-[10px] font-medium text-amber-700/80"></span>
+              </div>
+              <p id="det-catatan-pengelola" class="text-slate-700 mt-1 whitespace-pre-line">-</p>
+            </div>
+            <div class="pt-2.5 border-t border-amber-200/80">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <p class="font-bold text-amber-950"><i class="fa-solid fa-user-check mr-1 text-amber-700"></i>Catatan BKPSDM:</p>
+                <span id="det-catatan-verifikator-time" class="text-[10px] font-medium text-amber-700/80"></span>
+              </div>
+              <p id="det-catatan-verifikator" class="text-slate-700 mt-1 whitespace-pre-line">-</p>
+            </div>
+          </div>
+
+          <!-- Tanggapan Pengusul -->
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-700 uppercase">Tanggapan Anda (Terlihat oleh Pengelola & Verifikator)</label>
+            <textarea id="det-tanggapan" rows="2" placeholder="Tulis tanggapan atau konfirmasi perbaikan berkas di sini..."
+              class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+            <div class="flex justify-end">
+              <button type="button" id="btn-simpan-tanggapan"
+                class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                <i class="fa-solid fa-paper-plane mr-1"></i>Simpan Tanggapan
+              </button>
+            </div>
+          </div>
+
+          <!-- Snapshot Data Profil -->
+          <div class="rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold text-slate-700 uppercase">Data Pengusul</h3>
+              <div id="det-aksi-profil" class="hidden flex flex-wrap gap-1.5">
+                <button type="button" id="btn-det-edit-profil"
+                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold">
+                  <i class="fa-solid fa-pen mr-1"></i>Edit Profil
+                </button>
+                <button type="button" id="btn-det-sync-profil"
+                  class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold">
+                  <i class="fa-solid fa-arrows-rotate mr-1"></i>Sinkronkan Profil Terbaru
+                </button>
+              </div>
+            </div>
+            <div id="det-snapshot-box" class="bg-slate-50 rounded-xl p-3.5 border border-slate-100"></div>
+          </div>
+
+          <!-- Data Spesifik Usulan (View & Edit Mode) -->
+          <div class="rounded-xl border border-slate-200 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold text-slate-700 uppercase">Data Usulan</h3>
+              <button type="button" id="btn-det-edit-data"
+                class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold">
+                <i class="fa-solid fa-pen-to-square mr-1"></i>Edit Data Usulan
+              </button>
+            </div>
+
+            <!-- Mode Baca -->
+            <div id="det-data-view" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+
+            <!-- Mode Edit -->
+            <form id="det-data-edit-form" class="hidden space-y-3 pt-2 border-t border-slate-100">
+              <div id="det-edit-fields-box" class="space-y-3"></div>
+              <div class="flex justify-end gap-2 pt-1">
+                <button type="button" id="btn-batal-edit-data"
+                  class="px-3.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold">Batal</button>
+                <button type="submit"
+                  class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Simpan Perubahan</button>
+              </div>
+            </form>
+          </div>
+
+          <p id="det-lock-info" class="hidden text-[11px] text-slate-500 text-center bg-slate-50 py-2 rounded-lg">
+            <i class="fa-solid fa-lock mr-1"></i>Data usulan sudah dikunci karena telah diproses/ACC oleh BKPSDM.
+          </p>
+        </div>
+      </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Module Scripts -->
+  <script type="module" src="./js/brand-assets.js"></script>  
+  <script type="module" src="./js/auth.js"></script>
+</body>
+</html>
