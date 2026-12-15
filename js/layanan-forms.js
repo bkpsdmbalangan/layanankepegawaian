@@ -27,7 +27,7 @@ export const DEFAULT_LAYANAN = [
       { id: "golongan_tujuan", label: "Golongan Tujuan", type: "golongan_tujuan", required: true },
       { id: "pangkat_tujuan", label: "Pangkat Tujuan (Otomatis)", type: "readonly", required: true },
       { id: "nama_atasan", label: "Nama Atasan Langsung Saat Ini", type: "text", placeholder: "Masukkan nama lengkap beserta gelar", required: true },
-      { id: "nip_atasan", label: "NIP / NIK Atasan Langsung (Opsional)", type: "nip_atasan", placeholder: "16–18 digit angka tanpa spasi", required: false }
+      { id: "nip_atasan", label: "NIP Atasan Langsung", type: "nip_atasan", placeholder: "18 digit angka tanpa spasi", required: false }
     ]
   },
   {
