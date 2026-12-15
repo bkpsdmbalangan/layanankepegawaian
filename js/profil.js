@@ -1,5 +1,5 @@
 import { db } from "./firebase-config.js";
-import { doc, getDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {
   REF_JENIS_UNIT_KERJA, REF_GOLONGAN_PNS, REF_GOLONGAN_PPPK,
   REF_JENJANG_JF, REF_JENIS_JABATAN
@@ -41,6 +41,11 @@ export async function initProfilView(userData, isLocked = false) {
   document.getElementById("prof-nama").value = userData.nama || "";
   document.getElementById("prof-status").value = userData.status_kepegawaian;
   document.getElementById("prof-wa").value = userData.no_wa || "";
+  const profWaInput = document.getElementById("prof-wa");
+  profWaInput.value = userData.no_wa || "";
+  profWaInput.oninput = (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 15);
+  };
   document.getElementById("prof-tmt-gol").value = userData.tmt_golongan || "";
   document.getElementById("prof-tempat-lahir").value = userData.tempat_lahir || "";
   document.getElementById("prof-tgl-lahir").value = userData.tanggal_lahir || "";
@@ -142,6 +147,11 @@ document.getElementById("profil-form").addEventListener("submit", async (e) => {
   const jenisUnit = document.getElementById("prof-jenis-unit").value;
   const jenisJabatan = document.getElementById("prof-jenis-jabatan").value;
 
+  const noWa = document.getElementById("prof-wa").value.replace(/\D/g, "").trim();
+  if (noWa.length < 9 || noWa.length > 15) {
+    return Swal.fire("Nomor WA Tidak Valid", "Masukkan nomor WA berupa angka tanpa spasi (9–15 digit).", "warning");
+  }
+
   const payload = {
     jenis_unit_kerja: jenisUnit,
     nama_unit_kerja: jenisUnit === "Unor Induk" ? "" : document.getElementById("prof-nama-unit").value.trim(),
@@ -155,13 +165,20 @@ document.getElementById("profil-form").addEventListener("submit", async (e) => {
     nama_jabatan: document.getElementById("prof-nama-jabatan").value,
     jenjang_jf: jenisJabatan === "Fungsional" ? document.getElementById("prof-jenjang-jf").value : "",
     tmt_jabatan: document.getElementById("prof-tmt-jab").value,
-    no_wa: document.getElementById("prof-wa").value.trim(),
+    no_wa: noWa,
     profil_lengkap: true,
     updated_at: serverTimestamp()
   };
 
   try {
     await updateDoc(doc(db, "users", user.uid), payload);
+    await setDoc(doc(db, "profil_titipan", user.nip), {
+      ...payload,
+      nip: user.nip,
+      nama: user.nama,
+      status_kepegawaian: user.status_kepegawaian,
+      sumber_profil: "pengusul"
+    }, { merge: true });
     window.CURRENT_USER = { ...user, ...payload };
     Swal.fire("Tersimpan!", "Profil Anda berhasil diperbarui.", "success");
     showBerandaView(window.CURRENT_USER);
