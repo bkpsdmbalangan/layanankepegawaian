@@ -86,20 +86,20 @@ function buildSnapshotHTML(p, nip, nama, statusKepeg) {
         </p>
       </div>
       <div>
-        <p class="text-[11px] text-slate-400 font-medium">Golongan / Pangkat</p>
-        <p class="font-semibold text-slate-800 mt-0.5">${p.golongan}${p.pangkat ? ` (${p.pangkat})` : ""}</p>
-      </div>
-      <div>
-        <p class="text-[11px] text-slate-400 font-medium">TMT Golongan</p>
-        <p class="font-semibold text-slate-800 mt-0.5">${formatTanggalID(p.tmt_golongan)}</p>
-      </div>
-      <div>
         <p class="text-[11px] text-slate-400 font-medium">TMT Jabatan</p>
         <p class="font-semibold text-slate-800 mt-0.5">${formatTanggalID(p.tmt_jabatan)}</p>
       </div>
       <div>
         <p class="text-[11px] text-slate-400 font-medium">Tempat, Tanggal Lahir</p>
         <p class="font-semibold text-slate-800 mt-0.5">${p.tempat_lahir}, ${formatTanggalID(p.tanggal_lahir)}</p>
+      </div>
+      <div>
+        <p class="text-[11px] text-slate-400 font-medium">Golongan Saat Ini</p>
+        <p class="font-semibold text-slate-800 mt-0.5">${p.golongan}${p.pangkat ? ` (${p.pangkat})` : ""}</p>
+      </div>
+      <div>
+        <p class="text-[11px] text-slate-400 font-medium">TMT Golongan</p>
+        <p class="font-semibold text-slate-800 mt-0.5">${formatTanggalID(p.tmt_golongan)}</p>
       </div>
       <div class="sm:col-span-2 pt-2 border-t border-slate-200/70 flex items-center justify-between">
         <span class="text-[11px] text-slate-400 font-medium">Nomor WhatsApp Aktif</span>
@@ -160,7 +160,6 @@ async function renderDynamicFields(containerEl, layanan, existingValues = {}) {
         <label class="block text-xs font-semibold text-slate-600 mb-1">${f.label}</label>
         <input type="text" name="${f.id}" data-nip-atasan value="${val}" maxlength="18" inputmode="numeric" placeholder="${f.placeholder || ""}"
           class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-        <p class="text-[11px] text-slate-400 mt-1">Hanya angka (16 digit untuk NIK atau 18 digit untuk NIP), tanpa spasi. Boleh dikosongkan.</p>
       </div>`;
     }
     if (f.type === "select") {
@@ -379,7 +378,7 @@ document.getElementById("form-usulan-spesifik").addEventListener("submit", async
 
   const dataSpesifik = Object.fromEntries(new FormData(e.target).entries());
   if (dataSpesifik.nip_atasan && !/^\d{16,18}$/.test(dataSpesifik.nip_atasan)) {
-    return Swal.fire("NIP/NIK Atasan Tidak Valid", "Jika diisi, wajib 16 sampai 18 digit angka tanpa spasi.", "warning");
+    return Swal.fire("NIP Atasan Tidak Valid", "Jika diisi, wajib 18 digit angka tanpa spasi.", "warning");
   }
 
   if (activeLayanan.kode === "kp" && dataSpesifik.periode_kp) {
@@ -675,7 +674,7 @@ document.getElementById("det-data-edit-form").addEventListener("submit", async (
 
   const dataSpesifik = Object.fromEntries(new FormData(e.target).entries());
   if (dataSpesifik.nip_atasan && !/^\d{16,18}$/.test(dataSpesifik.nip_atasan)) {
-    return Swal.fire("NIP/NIK Atasan Tidak Valid", "Jika diisi, wajib 16 sampai 18 digit angka tanpa spasi.", "warning");
+    return Swal.fire("NIP Atasan Tidak Valid", "Jika diisi, wajib 18 digit angka tanpa spasi.", "warning");
   }
 
   setLoading(true);
