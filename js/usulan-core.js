@@ -47,7 +47,7 @@ function getInfoAjuan(u) {
 
 // Helper cek apakah usulan masih aktif (belum Selesai & belum TMS)
 function isUsulanAktif(u) {
-  const isTms = u.status_skpd === "TMS – Ditolak/Ditunda/Batal" || u.status_bkpsdm === "TMS – Ditolak/Ditunda/Batal";
+  const isTms = u.status_skpd === "TMS – Ditunda/Batal" || u.status_bkpsdm === "TMS – Ditunda/Batal";
   const isSelesai = u.status_bkpsdm === "Selesai – Terbit SK";
   return !isTms && !isSelesai;
 }
@@ -56,7 +56,7 @@ function isUsulanAktif(u) {
 function canEditUsulan(u) {
   const stBkpsdm = u.status_bkpsdm || "";
   const isAccOrDone = stBkpsdm.startsWith("ACC") || stBkpsdm === "Selesai – Terbit SK";
-  const isTms = u.status_skpd === "TMS – Ditolak/Ditunda/Batal" || stBkpsdm === "TMS – Ditolak/Ditunda/Batal";
+  const isTms = u.status_skpd === "TMS – Ditunda/Batal" || stBkpsdm === "TMS – Ditunda/Batal";
   return !isAccOrDone && !isTms;
 }
 
