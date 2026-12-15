@@ -12,6 +12,82 @@ const setLoading = (show) => loader.classList.toggle("hidden", !show);
 
 let allUsulanList = [];
 let lastFilteredList = [];
+
+let admCurrentPage = 1;
+let admPageSize = 10;
+
+function renderSmartPagination({ totalItems, currentPage, pageSize, infoElId, controlsElId, onPageChange }) {
+  const infoEl = document.getElementById(infoElId);
+  const ctrlEl = document.getElementById(controlsElId);
+  if (!infoEl || !ctrlEl) return;
+
+  if (totalItems === 0) {
+    infoEl.textContent = "Menampilkan 0 dari 0 data";
+    ctrlEl.innerHTML = "";
+    return;
+  }
+
+  if (pageSize === "all") {
+    infoEl.textContent = `Menampilkan 1–${totalItems} dari ${totalItems} data`;
+    ctrlEl.innerHTML = "";
+    return;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const safePage = Math.min(Math.max(1, currentPage), totalPages);
+  const startIdx = (safePage - 1) * pageSize;
+  const endIdx = Math.min(startIdx + pageSize, totalItems);
+
+  infoEl.textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} data`;
+
+  if (totalPages <= 1) {
+    ctrlEl.innerHTML = "";
+    return;
+  }
+
+  const pages = [];
+  for (let p = 1; p <= totalPages; p++) {
+    if (p === 1 || p === totalPages || (p >= safePage - 1 && p <= safePage + 1)) {
+      pages.push(p);
+    } else if (pages[pages.length - 1] !== "...") {
+      pages.push("...");
+    }
+  }
+
+  const btnBase = "px-2.5 py-1 rounded-lg border text-xs font-semibold transition";
+  const prevDisabled = safePage === 1;
+  const nextDisabled = safePage === totalPages;
+
+  let html = `<button type="button" data-pg="${safePage - 1}" ${prevDisabled ? "disabled" : ""}
+    class="${btnBase} ${prevDisabled ? "border-slate-200 text-slate-300 cursor-not-allowed" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>`;
+
+  pages.forEach((p) => {
+    if (p === "...") {
+      html += `<span class="px-1.5 text-slate-400">...</span>`;
+    } else {
+      const isAct = p === safePage;
+      html += `<button type="button" data-pg="${p}"
+        class="${btnBase} ${isAct ? "bg-[#132F5B] border-[#132F5B] text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}">
+        ${p}
+      </button>`;
+    }
+  });
+
+  html += `<button type="button" data-pg="${safePage + 1}" ${nextDisabled ? "disabled" : ""}
+    class="${btnBase} ${nextDisabled ? "border-slate-200 text-slate-300 cursor-not-allowed" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>`;
+
+  ctrlEl.innerHTML = html;
+  ctrlEl.querySelectorAll("button[data-pg]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!btn.disabled) onPageChange(Number(btn.dataset.pg));
+    });
+  });
+}
+
 let activeVervalItem = null;
 let daftarPeriodeObj = [];
 let daftarPeriodeAktif = ["1 Februari 2027", "1 April 2027"];
@@ -257,10 +333,24 @@ function renderTableVerifikator() {
 
   if (filtered.length === 0) {
     tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-10 text-center text-slate-400">Tidak ada data usulan yang sesuai dengan filter.</td></tr>`;
+    renderSmartPagination({
+      totalItems: 0,
+      currentPage: 1,
+      pageSize: admPageSize,
+      infoElId: "adm-page-info",
+      controlsElId: "adm-page-controls"
+    });
     return;
   }
 
-  tbody.innerHTML = filtered.map((u) => {
+  const totalPages = admPageSize === "all" ? 1 : Math.max(1, Math.ceil(filtered.length / admPageSize));
+  if (admCurrentPage > totalPages) admCurrentPage = totalPages;
+
+  const pageItems = admPageSize === "all"
+    ? filtered
+    : filtered.slice((admCurrentPage - 1) * admPageSize, admCurrentPage * admPageSize);
+
+  tbody.innerHTML = pageItems.map((u) => {
     const sp = u.snapshot_profil || {};
     const ds = u.data_spesifik || {};
     const tglSkpd = formatWaktuID(u.status_skpd_at || u.catatan_pengelola_at);
@@ -279,6 +369,12 @@ function renderTableVerifikator() {
             <strong>${escapeHtml(sp.golongan || "-")}</strong>${sp.tmt_golongan ? ` <span class="text-slate-500">• TMT ${escapeHtml(formatTglSingkat(sp.tmt_golongan))}</span>` : ""}
           </p>
           <p class="text-[11px] font-semibold text-[#132F5B] mt-0.5" title="${escapeHtml(u.unor_induk || "")}">${escapeHtml(getUnorPendek(u.unor_induk))}</p>
+          <div class="mt-1.5">
+            ${u.dibuat_oleh_pengelola
+              ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">Usul Pengelola</span>`
+              : `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Usul Mandiri</span>`
+            }
+          </div>
         </td>
 
         <!-- 2. Golongan Tujuan -->
@@ -360,6 +456,18 @@ function renderTableVerifikator() {
   tbody.querySelectorAll("[data-del-id]").forEach((btn) => {
     btn.addEventListener("click", () => hapusUsulan(btn.dataset.delId, btn.dataset.delNama));
   });
+
+  renderSmartPagination({
+    totalItems: filtered.length,
+    currentPage: admCurrentPage,
+    pageSize: admPageSize,
+    infoElId: "adm-page-info",
+    controlsElId: "adm-page-controls",
+    onPageChange: (newPage) => {
+      admCurrentPage = newPage;
+      renderTableVerifikator();
+    }
+  });
 }
 
 // Hapus Usulan (Khusus Super Admin)
@@ -399,7 +507,6 @@ function openVervalVerifikator(id) {
   const waClean = (sp.no_wa || "").replace(/\D/g, "").replace(/^0/, "62");
   const waLink = waClean ? `https://wa.me/${waClean}` : "";
 
-  // Ganti "vp-" menjadi "vv-" saat menempel di panel-verifikator.js
   document.getElementById("vv-title").innerHTML = `
     <span class="text-base sm:text-lg font-extrabold text-white tracking-tight">${escapeHtml(u.nama_layanan)}</span>${
       ds.periode_kp
@@ -546,7 +653,12 @@ document.getElementById("form-vv-edit").addEventListener("submit", async (e) => 
 
   const nipAtasan = document.getElementById("vve-nip-atasan").value.replace(/\D/g, "").trim();
   if (nipAtasan && !/^\d{16,18}$/.test(nipAtasan)) {
-    return Swal.fire("NIP/NIK Atasan Tidak Valid", "Jika diisi, wajib 16–18 digit angka tanpa spasi.", "warning");
+    return Swal.fire("NIP Atasan Tidak Valid", "Jika diisi, wajib 18 digit angka tanpa spasi.", "warning");
+  }
+
+  const noWa = document.getElementById("vve-wa").value.replace(/\D/g, "").trim();
+  if (noWa && (noWa.length < 9 || noWa.length > 15)) {
+    return Swal.fire("Nomor WA Tidak Valid", "Masukkan nomor WA berupa angka tanpa spasi (9–15 digit).", "warning");
   }
 
   const golAsal = document.getElementById("vve-gol-asal").value;
@@ -564,7 +676,7 @@ document.getElementById("form-vv-edit").addEventListener("submit", async (e) => 
         pangkat: golAsalObj ? golAsalObj.pangkat : (activeVervalItem.snapshot_profil?.pangkat || ""),
         tmt_golongan: document.getElementById("vve-tmt-gol").value,
         nama_jabatan: document.getElementById("vve-jabatan").value.trim(),
-        no_wa: document.getElementById("vve-wa").value.trim()
+        no_wa: noWa
       },
       data_spesifik: {
         ...(activeVervalItem.data_spesifik || {}),
@@ -955,6 +1067,7 @@ document.getElementById("btn-adm-export-log").addEventListener("click", () => {
 
   lastFilteredList.forEach((u) => {
     const logs = Array.isArray(u.riwayat_log) ? u.riwayat_log : [];
+    const jalurUsulan = u.dibuat_oleh_pengelola ? "Usul Pengelola" : "Usul Mandiri";
     logs.forEach((log) => {
       rows.push({
         No: no++,
@@ -962,6 +1075,7 @@ document.getElementById("btn-adm-export-log").addEventListener("click", () => {
         SKPD: getUnorPendek(u.unor_induk),
         NIP: u.nip,
         Nama: u.nama,
+        "Jalur Usulan": jalurUsulan,
         "Gol. Tujuan": u.data_spesifik?.golongan_tujuan || "-",
         "Jenis KP": u.data_spesifik?.jenis_kp || "-",
         Peran: log.peran || "-",
@@ -988,12 +1102,23 @@ document.getElementById("btn-adm-beranda").addEventListener("click", () => switc
 document.getElementById("btn-adm-rekap").addEventListener("click", () => switchAdminTab("rekap"));
 document.getElementById("btn-adm-pengaturan").addEventListener("click", () => switchAdminTab("pengaturan"));
 
-document.getElementById("adm-dash-periode").addEventListener("change", (e) => loadInstansiUsulan(e.target.value));
-document.getElementById("adm-filter-periode").addEventListener("change", (e) => loadInstansiUsulan(e.target.value));
-document.getElementById("adm-filter-unor").addEventListener("change", renderTableVerifikator);
-document.getElementById("adm-filter-gol").addEventListener("change", renderTableVerifikator);
-document.getElementById("adm-filter-status").addEventListener("change", renderTableVerifikator);
-document.getElementById("adm-search").addEventListener("input", renderTableVerifikator);
+document.getElementById("adm-dash-periode").addEventListener("change", (e) => {
+  admCurrentPage = 1;
+  loadInstansiUsulan(e.target.value);
+});
+document.getElementById("adm-filter-periode").addEventListener("change", (e) => {
+  admCurrentPage = 1;
+  loadInstansiUsulan(e.target.value);
+});
+document.getElementById("adm-filter-unor").addEventListener("change", () => { admCurrentPage = 1; renderTableVerifikator(); });
+document.getElementById("adm-filter-gol").addEventListener("change", () => { admCurrentPage = 1; renderTableVerifikator(); });
+document.getElementById("adm-filter-status").addEventListener("change", () => { admCurrentPage = 1; renderTableVerifikator(); });
+document.getElementById("adm-search").addEventListener("input", () => { admCurrentPage = 1; renderTableVerifikator(); });
+document.getElementById("adm-page-size")?.addEventListener("change", (e) => {
+  admPageSize = e.target.value === "all" ? "all" : Number(e.target.value);
+  admCurrentPage = 1;
+  renderTableVerifikator();
+});
 document.getElementById("btn-adm-refresh").addEventListener("click", () => loadInstansiUsulan());
 
 // Dropdown Unduh
@@ -1004,6 +1129,13 @@ btnAdmUnduh.addEventListener("click", (e) => {
   menuAdmUnduh.classList.toggle("hidden");
 });
 document.addEventListener("click", () => menuAdmUnduh.classList.add("hidden"));
+
+["vve-wa", "vve-nip-atasan"].forEach((id) => {
+  const max = id === "vve-wa" ? 15 : 18;
+  document.getElementById(id)?.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, max);
+  });
+});
 
 // Modal Verval & Edit Toggle
 document.getElementById("btn-close-vv").addEventListener("click", () => document.getElementById("modal-verval-verifikator").classList.add("hidden"));
