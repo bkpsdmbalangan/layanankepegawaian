@@ -10,6 +10,82 @@ const setLoading = (show) => loader.classList.toggle("hidden", !show);
 
 let skpdUsulanList = [];
 let lastFilteredList = [];
+
+let pengCurrentPage = 1;
+let pengPageSize = 10; // angka atau "all"
+
+function renderSmartPagination({ totalItems, currentPage, pageSize, infoElId, controlsElId, onPageChange }) {
+  const infoEl = document.getElementById(infoElId);
+  const ctrlEl = document.getElementById(controlsElId);
+  if (!infoEl || !ctrlEl) return;
+
+  if (totalItems === 0) {
+    infoEl.textContent = "Menampilkan 0 dari 0 data";
+    ctrlEl.innerHTML = "";
+    return;
+  }
+
+  if (pageSize === "all") {
+    infoEl.textContent = `Menampilkan 1–${totalItems} dari ${totalItems} data`;
+    ctrlEl.innerHTML = "";
+    return;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const safePage = Math.min(Math.max(1, currentPage), totalPages);
+  const startIdx = (safePage - 1) * pageSize;
+  const endIdx = Math.min(startIdx + pageSize, totalItems);
+
+  infoEl.textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} data`;
+
+  if (totalPages <= 1) {
+    ctrlEl.innerHTML = "";
+    return;
+  }
+
+  const pages = [];
+  for (let p = 1; p <= totalPages; p++) {
+    if (p === 1 || p === totalPages || (p >= safePage - 1 && p <= safePage + 1)) {
+      pages.push(p);
+    } else if (pages[pages.length - 1] !== "...") {
+      pages.push("...");
+    }
+  }
+
+  const btnBase = "px-2.5 py-1 rounded-lg border text-xs font-semibold transition";
+  const prevDisabled = safePage === 1;
+  const nextDisabled = safePage === totalPages;
+
+  let html = `<button type="button" data-pg="${safePage - 1}" ${prevDisabled ? "disabled" : ""}
+    class="${btnBase} ${prevDisabled ? "border-slate-200 text-slate-300 cursor-not-allowed" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>`;
+
+  pages.forEach((p) => {
+    if (p === "...") {
+      html += `<span class="px-1.5 text-slate-400">...</span>`;
+    } else {
+      const isAct = p === safePage;
+      html += `<button type="button" data-pg="${p}"
+        class="${btnBase} ${isAct ? "bg-[#132F5B] border-[#132F5B] text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}">
+        ${p}
+      </button>`;
+    }
+  });
+
+  html += `<button type="button" data-pg="${safePage + 1}" ${nextDisabled ? "disabled" : ""}
+    class="${btnBase} ${nextDisabled ? "border-slate-200 text-slate-300 cursor-not-allowed" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"}">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>`;
+
+  ctrlEl.innerHTML = html;
+  ctrlEl.querySelectorAll("button[data-pg]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!btn.disabled) onPageChange(Number(btn.dataset.pg));
+    });
+  });
+}
+
 let activeVervalItem = null;
 let daftarPeriodeAktif = ["1 Februari 2027", "1 April 2027"];
 
@@ -248,10 +324,24 @@ function renderTablePengelola() {
 
   if (filtered.length === 0) {
     tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-10 text-center text-slate-400">Tidak ada data usulan pada periode & filter ini.</td></tr>`;
+    renderSmartPagination({
+      totalItems: 0,
+      currentPage: 1,
+      pageSize: pengPageSize,
+      infoElId: "peng-page-info",
+      controlsElId: "peng-page-controls"
+    });
     return;
   }
 
-  tbody.innerHTML = filtered.map((u) => {
+  const totalPages = pengPageSize === "all" ? 1 : Math.max(1, Math.ceil(filtered.length / pengPageSize));
+  if (pengCurrentPage > totalPages) pengCurrentPage = totalPages;
+
+  const pageItems = pengPageSize === "all"
+    ? filtered
+    : filtered.slice((pengCurrentPage - 1) * pengPageSize, pengCurrentPage * pengPageSize);
+
+  tbody.innerHTML = pageItems.map((u) => {
     const sp = u.snapshot_profil || {};
     const ds = u.data_spesifik || {};
     const unitKerja = sp.nama_unit_kerja ? `${sp.nama_unit_kerja}` : (sp.unor_induk || u.unor_induk || "-");
@@ -269,6 +359,12 @@ function renderTablePengelola() {
             <strong>${escapeHtml(sp.golongan || "-")}</strong>${sp.tmt_golongan ? ` <span class="text-slate-500"> • TMT ${escapeHtml(formatTglSingkat(sp.tmt_golongan))}</span>` : ""}
           </p>
           <p class="text-[11px] text-slate-500 leading-tight mt-0.5">${escapeHtml(unitKerja)}</p>
+          <div class="mt-1.5">
+            ${u.dibuat_oleh_pengelola
+              ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">Usul Pengelola</span>`
+              : `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Usul Mandiri</span>`
+            }
+          </div>
         </td>
 
         <!-- 2. Golongan Tujuan -->
@@ -327,6 +423,18 @@ function renderTablePengelola() {
 
   tbody.querySelectorAll("[data-verval-id]").forEach((btn) => {
     btn.addEventListener("click", () => openVervalModal(btn.dataset.vervalId));
+  });
+
+  renderSmartPagination({
+    totalItems: filtered.length,
+    currentPage: pengCurrentPage,
+    pageSize: pengPageSize,
+    infoElId: "peng-page-info",
+    controlsElId: "peng-page-controls",
+    onPageChange: (newPage) => {
+      pengCurrentPage = newPage;
+      renderTablePengelola();
+    }
   });
 }
 
@@ -463,7 +571,12 @@ document.getElementById("form-vp-edit").addEventListener("submit", async (e) => 
 
   const nipAtasan = document.getElementById("vpe-nip-atasan").value.replace(/\D/g, "").trim();
   if (nipAtasan && !/^\d{16,18}$/.test(nipAtasan)) {
-    return Swal.fire("NIP/NIK Atasan Tidak Valid", "Jika diisi, wajib 16–18 digit angka tanpa spasi.", "warning");
+    return Swal.fire("NIP Atasan Tidak Valid", "Jika diisi, wajib 18 digit angka tanpa spasi.", "warning");
+  }
+
+  const noWa = document.getElementById("vpe-wa").value.replace(/\D/g, "").trim();
+  if (noWa && (noWa.length < 9 || noWa.length > 15)) {
+    return Swal.fire("Nomor WA Tidak Valid", "Masukkan nomor WA berupa angka tanpa spasi (9–15 digit).", "warning");
   }
 
   const golAsal = document.getElementById("vpe-gol-asal").value;
@@ -478,7 +591,7 @@ document.getElementById("form-vp-edit").addEventListener("submit", async (e) => 
     pangkat: golAsalObj ? golAsalObj.pangkat : (activeVervalItem.snapshot_profil?.pangkat || ""),
     tmt_golongan: document.getElementById("vpe-tmt-gol").value,
     nama_jabatan: document.getElementById("vpe-jabatan").value.trim(),
-    no_wa: document.getElementById("vpe-wa").value.trim()
+    no_wa: noWa
   };
 
   const newDataSpec = {
@@ -637,7 +750,7 @@ function resetTambahUsulModal() {
   document.getElementById("tu-periode").innerHTML = daftarPeriodeAktif.map((p) => {
     const cek = cekBatasGlobal(p);
     return `<option value="${p}" ${!cek.ok ? "disabled" : ""}>${p}${!cek.ok ? " (Ditutup / Belum Dibuka)" : ""}</option>`;
-  }).join("");  
+  }).join("");
   document.getElementById("tu-unor-induk").value = window.CURRENT_USER?.unor_induk || "";
 }
 
@@ -672,6 +785,12 @@ document.getElementById("tu-nip").addEventListener("input", (e) => {
 });
 document.getElementById("tu-nip-atasan").addEventListener("input", (e) => {
   e.target.value = e.target.value.replace(/\D/g, "").slice(0, 18);
+});
+
+["tu-wa", "vpe-wa"].forEach((id) => {
+  document.getElementById(id)?.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 15);
+  });
 });
 
 // Toggle Unit Kerja & Jenjang JF + Auto-fill Pangkat
@@ -743,21 +862,16 @@ document.getElementById("btn-tu-cek-nip").addEventListener("click", async () => 
       });
     }
 
-    // Cek apakah ada profil tersimpan di users atau profil_titipan
+    // Cek apakah profil sudah dilengkapi oleh Pengusul atau tersimpan di profil_titipan
     let existingProfil = null;
     let sumberProfil = "Belum ada data profil tersimpan. Silakan lengkapi di bawah.";
 
-    const qUser = query(collection(db, "users"), where("nip", "==", nip));
-    const userSnap = await getDocs(qUser);
-    if (!userSnap.empty && userSnap.docs[0].data().profil_lengkap) {
-      existingProfil = userSnap.docs[0].data();
-      sumberProfil = "Data profil otomatis dimuat dari akun Pengusul.";
-    } else {
-      const titipSnap = await getDoc(doc(db, "profil_titipan", nip));
-      if (titipSnap.exists()) {
-        existingProfil = titipSnap.data();
-        sumberProfil = "Data profil otomatis dimuat dari riwayat usulan sebelumnya.";
-      }
+    const titipSnap = await getDoc(doc(db, "profil_titipan", nip));
+    if (titipSnap.exists()) {
+      existingProfil = titipSnap.data();
+      sumberProfil = existingProfil.sumber_profil === "pengusul"
+        ? "Data profil otomatis dimuat dari profil yang sudah dilengkapi Pengusul (tetap bisa Anda edit untuk usulan ini)."
+        : "Data profil otomatis dimuat dari riwayat usulan sebelumnya (tetap bisa Anda edit untuk usulan ini).";
     }
 
     tuVerifiedPegawai = { nip, nama: emp.nama, status_kepegawaian: emp.status_kepegawaian };
@@ -804,7 +918,12 @@ document.getElementById("form-tambah-usul").addEventListener("submit", async (e)
 
   const nipAtasan = document.getElementById("tu-nip-atasan").value.trim();
   if (nipAtasan && !/^\d{16,18}$/.test(nipAtasan)) {
-    return Swal.fire("NIP/NIK Atasan Tidak Valid", "Jika diisi, wajib 16–18 digit angka tanpa spasi.", "warning");
+    return Swal.fire("NIP Atasan Tidak Valid", "Jika diisi, wajib 18 digit angka tanpa spasi.", "warning");
+  }
+
+  const noWa = document.getElementById("tu-wa").value.replace(/\D/g, "").trim();
+  if (noWa.length < 9 || noWa.length > 15) {
+    return Swal.fire("Nomor WA Tidak Valid", "Masukkan nomor WA berupa angka tanpa spasi (9–15 digit).", "warning");
   }
 
   const unorInduk = window.CURRENT_USER.unor_induk;
@@ -825,7 +944,7 @@ document.getElementById("form-tambah-usul").addEventListener("submit", async (e)
     nama_jabatan: document.getElementById("tu-nama-jab").value.trim(),
     jenjang_jf: jenisJab === "Fungsional" ? document.getElementById("tu-jenjang-jf").value : "",
     tmt_jabatan: document.getElementById("tu-tmt-jab").value,
-    no_wa: document.getElementById("tu-wa").value.trim()
+    no_wa: noWa
   };
 
   const dataSpesifik = {
@@ -980,16 +1099,15 @@ document.getElementById("btn-peng-batas").addEventListener("click", () => switch
 
 document.getElementById("peng-dash-periode").addEventListener("change", (e) => {
   document.getElementById("peng-filter-periode").value = e.target.value;
+  pengCurrentPage = 1;
   loadSkpdUsulan(window.CURRENT_USER);
 });
 document.getElementById("peng-filter-periode").addEventListener("change", (e) => {
   document.getElementById("peng-dash-periode").value = e.target.value;
+  pengCurrentPage = 1;
   loadSkpdUsulan(window.CURRENT_USER);
 });
 
-document.getElementById("peng-filter-gol").addEventListener("change", renderTablePengelola);
-document.getElementById("peng-filter-status").addEventListener("change", renderTablePengelola);
-document.getElementById("peng-search").addEventListener("input", renderTablePengelola);
 document.getElementById("btn-peng-refresh").addEventListener("click", () => loadSkpdUsulan(window.CURRENT_USER));
 
 // Dropdown Unduh
@@ -1017,6 +1135,7 @@ document.getElementById("btn-peng-export-log").addEventListener("click", () => {
         Waktu: formatWaktuID(log.waktu),
         NIP: u.nip,
         Nama: u.nama,
+        "Jalur Usulan": jalurUsulan,
         "Gol. Tujuan": u.data_spesifik?.golongan_tujuan || "-",
         "Jenis KP": u.data_spesifik?.jenis_kp || "-",
         Peran: log.peran || "-",
@@ -1042,3 +1161,12 @@ document.getElementById("btn-close-vp").addEventListener("click", () => document
 document.getElementById("btn-batal-vp").addEventListener("click", () => document.getElementById("modal-verval-pengelola").classList.add("hidden"));
 
 document.getElementById("batas-periode")?.addEventListener("change", renderInfoBatasGlobal);
+
+document.getElementById("peng-filter-gol").addEventListener("change", () => { pengCurrentPage = 1; renderTablePengelola(); });
+document.getElementById("peng-filter-status").addEventListener("change", () => { pengCurrentPage = 1; renderTablePengelola(); });
+document.getElementById("peng-search").addEventListener("input", () => { pengCurrentPage = 1; renderTablePengelola(); });
+document.getElementById("peng-page-size")?.addEventListener("change", (e) => {
+  pengPageSize = e.target.value === "all" ? "all" : Number(e.target.value);
+  pengCurrentPage = 1;
+  renderTablePengelola();
+});
