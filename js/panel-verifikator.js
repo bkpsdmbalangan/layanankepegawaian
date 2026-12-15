@@ -273,7 +273,7 @@ function updateStatistikInstansi() {
   ).length;
   const bts = allUsulanList.filter((u) => u.status_bkpsdm === "BTS – Perlu Perbaikan").length;
   const selesai = allUsulanList.filter((u) => u.status_bkpsdm === "Selesai – Terbit SK").length;
-  const tms = allUsulanList.filter((u) => u.status_bkpsdm === "TMS – Ditolak/Ditunda/Batal").length;
+  const tms = allUsulanList.filter((u) => u.status_bkpsdm === "TMS – Ditunda/Batal").length;
 
   document.getElementById("stat-adm-total").textContent = total;
   document.getElementById("stat-adm-belum").textContent = belum;
