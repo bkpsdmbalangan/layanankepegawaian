@@ -1129,6 +1129,7 @@ document.getElementById("btn-peng-export-log").addEventListener("click", () => {
 
   lastFilteredList.forEach((u) => {
     const logs = Array.isArray(u.riwayat_log) ? u.riwayat_log : [];
+    const jalurUsulan = u.dibuat_oleh_pengelola ? "Usul Pengelola" : "Usul Mandiri";
     logs.forEach((log) => {
       rows.push({
         No: no++,
