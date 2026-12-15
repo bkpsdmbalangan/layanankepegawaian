@@ -276,12 +276,12 @@ function updateStatistikPengelola() {
   document.getElementById("stat-peng-proses").textContent = countSkpd("Proses – Verval");
   document.getElementById("stat-peng-bts").textContent = countSkpd("BTS – Perlu Perbaikan");
   document.getElementById("stat-peng-acc").textContent = countSkpd("ACC – Profil/Berkas Sesuai");
-  document.getElementById("stat-peng-tms").textContent = countSkpd("TMS – Ditolak/Ditunda/Batal");
+  document.getElementById("stat-peng-tms").textContent = countSkpd("TMS – Ditunda/Batal");
 
   // Progres Tingkat Instansi (BKPSDM)
   const belum = skpdUsulanList.filter((u) => !u.status_bkpsdm || u.status_bkpsdm === "Belum Diproses").length;
   const bts = skpdUsulanList.filter((u) => u.status_bkpsdm === "BTS – Perlu Perbaikan").length;
-  const tms = skpdUsulanList.filter((u) => u.status_bkpsdm === "TMS – Ditolak/Ditunda/Batal").length;
+  const tms = skpdUsulanList.filter((u) => u.status_bkpsdm === "TMS – Ditunda/Batal").length;
   const selesai = skpdUsulanList.filter((u) => u.status_bkpsdm === "Selesai – Terbit SK").length;
   const proses = Math.max(0, total - belum - bts - tms - selesai);
   const pct = total > 0 ? Math.round((selesai / total) * 100) : 0;
@@ -846,7 +846,7 @@ document.getElementById("btn-tu-cek-nip").addEventListener("click", async () => 
       .map((d) => d.data())
       .find((u) => {
         if (u.kode_layanan !== "kp") return false;
-        const isTms = u.status_skpd === "TMS – Ditolak/Ditunda/Batal" || u.status_bkpsdm === "TMS – Ditolak/Ditunda/Batal";
+        const isTms = u.status_skpd === "TMS – Ditunda/Batal" || u.status_bkpsdm === "TMS – Ditunda/Batal";
         const isSelesai = u.status_bkpsdm === "Selesai – Terbit SK";
         return !isTms && !isSelesai;
       });
