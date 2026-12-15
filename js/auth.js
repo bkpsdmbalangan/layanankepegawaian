@@ -28,7 +28,9 @@ const regModal = document.getElementById("register-modal");
 const regNipInput = document.getElementById("reg-nip");
 const regInfoBox = document.getElementById("reg-info-box");
 const regForm = document.getElementById("register-form");
+
 let verifiedPegawai = null;
+let isRegistering = false;
 
 document.getElementById("btn-open-register").addEventListener("click", () => {
   regModal.classList.remove("hidden");
@@ -55,22 +57,24 @@ document.getElementById("btn-cek-nip").addEventListener("click", async () => {
     if (!snap.exists()) {
       regInfoBox.classList.add("hidden");
       regForm.classList.add("hidden");
-      return Swal.fire("NIP Tidak Ditemukan", "NIP Anda belum terdaftar di database referensi pegawai. Hubungi Admin BKPSDM.", "error");
+      return Swal.fire("NIP Tidak Ditemukan", "NIP Anda belum terdaftar di database referensi pegawai. Silakan hubungi Admin.", "error");
     }
 
     const data = snap.data();
-    document.getElementById("reg-nama").textContent = data.nama;
-    document.getElementById("reg-status").textContent = data.status_kepegawaian;
-    regInfoBox.classList.remove("hidden");
 
     if (data.sudah_daftar) {
+      regInfoBox.classList.add("hidden");
       regForm.classList.add("hidden");
       return Swal.fire(
-        "NIP Sudah Terdaftar",
-        "NIP ini sudah pernah terdaftar sebelumnya. Silakan login menggunakan akun Anda, atau hubungi Admin jika lupa password.",
+        "Sudah Terdaftar",
+        "Anda telah terdaftar sebelumnya. Silakan langsung login atau hubungi Admin jika lupa password.",
         "info"
       );
     }
+
+    document.getElementById("reg-nama").textContent = data.nama;
+    document.getElementById("reg-status").textContent = data.status_kepegawaian;
+    regInfoBox.classList.remove("hidden");
 
     if (data.status_kepegawaian === "PPPKPW") {
       regForm.classList.add("hidden");
@@ -124,6 +128,8 @@ regForm.addEventListener("submit", async (e) => {
 
   if (!confirm.isConfirmed) return;
 
+  isRegistering = true;
+  regModal.classList.add("hidden");
   setLoading(true);
   try {
     const email = `${verifiedPegawai.nip}${EMAIL_DOMAIN}`;
@@ -141,23 +147,40 @@ regForm.addEventListener("submit", async (e) => {
       }
     } catch (e) {}
 
-    // Simpan dokumen users/{uid} (otomatis terisi jika ada profil_titipan)
-    await setDoc(doc(db, "users", cred.user.uid), {
+    const userDocData = {
       ...dataTitipan,
       nip: verifiedPegawai.nip,
       nama: verifiedPegawai.nama,
       status_kepegawaian: verifiedPegawai.status_kepegawaian,
       role: "pengusul",
+      aktif: true,
       profil_lengkap: sudahLengkap,
       created_at: serverTimestamp()
-    });
+    };
+
+    // Simpan dokumen users/{uid} (otomatis terisi jika ada profil_titipan)
+    await setDoc(doc(db, "users", cred.user.uid), userDocData);
 
     // Tandai sudah_daftar di ref_pegawai
     await updateDoc(doc(db, "ref_pegawai", verifiedPegawai.nip), {
       sudah_daftar: true
     });
 
-    regModal.classList.add("hidden");
+    isRegistering = false;
+    window.CURRENT_USER = { uid: cred.user.uid, ...userDocData };
+    document.getElementById("auth-section").classList.add("hidden");
+    document.getElementById("app-section").classList.remove("hidden");
+    document.getElementById("nav-user-role").textContent = "Pengusul";
+    document.getElementById("nav-group-pengusul").classList.remove("hidden");
+    document.getElementById("nav-group-pengelola").classList.add("hidden");
+    document.getElementById("nav-group-admin").classList.add("hidden");
+
+    if (!sudahLengkap) {
+      await initProfilView(window.CURRENT_USER, true);
+    } else {
+      showBerandaView(window.CURRENT_USER);
+    }
+
     Swal.fire(
       "Berhasil!",
       sudahLengkap
@@ -167,6 +190,7 @@ regForm.addEventListener("submit", async (e) => {
     );
   } catch (err) {
     console.error(err);
+    isRegistering = false;
     Swal.fire("Gagal Mendaftar", err.message, "error");
   } finally {
     setLoading(false);
@@ -184,7 +208,7 @@ document.getElementById("login-form").addEventListener("submit", async (e) => {
   try {
     await signInWithEmailAndPassword(auth, email, password);
   } catch (err) {
-    Swal.fire("Login Gagal", "NIP/Username atau Password salah. Hubungi Admin jika lupa password.", "error");
+    Swal.fire("Login Gagal", "NIP/Username atau Password salah. Pastikan Anda telah terdaftar. Hubungi Admin jika lupa password.", "error");
   } finally {
     setLoading(false);
   }
@@ -215,6 +239,8 @@ onAuthStateChanged(auth, async (user) => {
     appSec.classList.add("hidden");
     return;
   }
+
+  if (isRegistering) return;
 
   setLoading(true);
   try {
